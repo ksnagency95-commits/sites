@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KSN Agency — Sélection de sites vitrines</title>
+<meta name="description" content="Cinq sites vitrines conçus sur mesure, chacun avec sa propre identité : beauté, bien-être, hôtellerie, tech et agence créative.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KSN Agency — Sélection de sites vitrines">
+<meta property="og:description" content="Cinq sites conçus sur mesure, à découvrir sur téléphone comme sur ordinateur.">
+<meta property="og:url" content="https://ksnagency95-commits.github.io/sites/">
+<meta property="og:image" content="https://ksnagency95-commits.github.io/sites/previews/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0a0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0a0c'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='26' fill='%23d9b98a'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0a0c;--card:#141216;--line:rgba(255,255,255,.09);--ink:#f3eee8;--mute:#a39a93;--gold:#d9b98a}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:-20% -20% auto;height:80vh;pointer-events:none;background:radial-gradient(ellipse at 50% 0,rgba(217,185,138,.13),transparent 60%)}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{width:min(1200px,100% - 2*max(5vw,20px));margin-inline:auto;position:relative}
+.serif{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:300}
+
+header{padding:clamp(28px,5vw,44px) 0 0}
+.brand{display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--mute)}
+.brand b{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);font:400 19px Fraunces,Georgia,serif;letter-spacing:0;color:var(--gold)}
+.brand span{color:var(--ink)}
+
+.hero{padding:clamp(56px,10vw,120px) 0 clamp(44px,7vw,80px)}
+.k{display:inline-flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.k:before{content:"";width:32px;height:1px;background:currentColor}
+h1{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:300;font-size:clamp(40px,7.2vw,92px);line-height:1.02;letter-spacing:-.02em;margin:22px 0 0;max-width:14ch;text-wrap:balance}
+h1 em{color:var(--gold)}
+.lead{max-width:560px;margin:26px 0 0;color:var(--mute);font-size:clamp(16px,1.6vw,18px)}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,34px);padding-bottom:clamp(60px,9vw,110px)}
+.card{position:relative;display:flex;flex-direction:column;border-radius:26px;background:var(--card);border:1px solid var(--line);overflow:hidden;transition:transform .5s cubic-bezier(.2,.7,.1,1),border-color .4s,box-shadow .5s}
+.card:hover{transform:translateY(-6px);border-color:rgba(217,185,138,.35);box-shadow:0 40px 80px -40px var(--c)}
+.card:first-child{grid-column:1/-1}
+.stage{position:relative;padding:clamp(18px,3vw,30px) clamp(18px,3vw,30px) 0;background:radial-gradient(120% 90% at 50% 100%,color-mix(in srgb,var(--c) 30%,transparent),transparent 70%)}
+.screen{border-radius:12px 12px 0 0;overflow:hidden;border:1px solid rgba(255,255,255,.12);border-bottom:0;background:#000;box-shadow:0 -10px 40px -20px rgba(0,0,0,.8)}
+.screen .bar{display:flex;gap:6px;padding:9px 12px;background:#1b181e}
+.screen .bar i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.18)}
+.screen img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;transition:transform 1.2s cubic-bezier(.2,.7,.1,1)}
+.card:hover .screen img{transform:scale(1.03)}
+.phone{position:absolute;right:clamp(14px,4%,40px);bottom:-1px;width:clamp(74px,17%,150px);border-radius:16px 16px 0 0;border:3px solid #1b181e;border-bottom:0;overflow:hidden;box-shadow:-14px 0 40px -12px rgba(0,0,0,.7);background:#000}
+.phone img{width:100%;height:auto;aspect-ratio:390/600;object-fit:cover;object-position:top}
+.card:first-child .phone{width:clamp(80px,12%,170px)}
+.info{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;padding:clamp(20px,3vw,30px);border-top:1px solid var(--line)}
+.info .n{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--c2)}
+.info h2{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(26px,3vw,38px);line-height:1.1;margin:6px 0 4px}
+.info p{margin:0;color:var(--mute);font-size:15px}
+.go{flex:none;display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);font-size:13px;letter-spacing:.08em;white-space:nowrap;transition:background .4s,color .4s,border-color .4s}
+.card:hover .go{background:var(--ink);color:#111;border-color:var(--ink)}
+.go svg{width:14px;height:14px}
+
+footer{border-top:1px solid var(--line);padding:30px 0 calc(30px + env(safe-area-inset-bottom));color:var(--mute);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media(max-width:760px){
+ .grid{grid-template-columns:1fr}
+ .info{flex-direction:column;align-items:flex-start}
+ .go{width:100%;justify-content:center}
+ .phone,.card:first-child .phone{width:24%}
+}
+@media(prefers-reduced-motion:no-preference){
+ .rv{animation:up .9s cubic-bezier(.2,.7,.1,1) both}
+ .d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}
+ @keyframes up{from{opacity:0;transform:translateY(22px)}}
+}
+</style>
+</head>
+<body>
+<header class="wrap"><div class="brand"><b>K</b><span>KSN Agency</span></div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="k rv">Sélection 2026</span>
+    <h1 class="rv d1">Des sites qui donnent <em class="serif">envie</em> de pousser la porte.</h1>
+    <p class="lead rv d2">Cinq sites vitrines conçus sur mesure, chacun avec sa propre identité. Ouvrez-en un et parcourez-le librement, sur téléphone comme sur ordinateur&nbsp;: toutes les pages sont actives.</p>
+  </section>
+
+  <section class="grid" aria-label="Réalisations">
+    <a class="card rv d2" href="maison-blush/" style="--c:#DFA3B4;--c2:#E9BFCB">
+      <div class="stage"><div class="screen"><div class="bar"><i></i><i></i><i></i></div><img src="previews/maison-blush-d.webp" alt="Page d'accueil du site Maison Blush" width="1200" height="750" loading="eager"></div><div class="phone"><img src="previews/maison-blush-m.webp" alt="" width="390" height="844"></div></div>
+      <div class="info"><div><span class="n">01 · Beauté</span><h2>Maison Blush</h2><p>Studio de maquillage &amp; beauté haut de gamme</p></div><span class="go">Voir le site <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
+    </a>
+    <a class="card rv d3" href="lena-studio/" style="--c:#D99AAE;--c2:#EBC5D0">
+      <div class="stage"><div class="screen"><div class="bar"><i></i><i></i><i></i></div><img src="previews/lena-studio-d.webp" alt="Page d'accueil du site LÉNA Studio" width="1200" height="750" loading="lazy"></div><div class="phone"><img src="previews/lena-studio-m.webp" alt="" width="390" height="844" loading="lazy"></div></div>
+      <div class="info"><div><span class="n">02 · Bien-être</span><h2>LÉNA Studio</h2><p>Studio de Pilates, yoga &amp; bien-être</p></div><span class="go">Voir le site <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
+    </a>
+    <a class="card rv d3" href="casa-solea/" style="--c:#e08a52;--c2:#efb07e">
+      <div class="stage"><div class="screen"><div class="bar"><i></i><i></i><i></i></div><img src="previews/casa-solea-d.webp" alt="Page d'accueil du site Casa Soléa" width="1200" height="750" loading="lazy"></div><div class="phone"><img src="previews/casa-solea-m.webp" alt="" width="390" height="844" loading="lazy"></div></div>
+      <div class="info"><div><span class="n">03 · Hôtellerie</span><h2>Casa Soléa</h2><p>Maison d'hôtes sur la côte méditerranéenne</p></div><span class="go">Voir le site <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
+    </a>
+    <a class="card rv" href="nexora/" style="--c:#4f7dff;--c2:#8fa9ff">
+      <div class="stage"><div class="screen"><div class="bar"><i></i><i></i><i></i></div><img src="previews/nexora-d.webp" alt="Page d'accueil du site Nexora" width="1200" height="750" loading="lazy"></div><div class="phone"><img src="previews/nexora-m.webp" alt="" width="390" height="844" loading="lazy"></div></div>
+      <div class="info"><div><span class="n">04 · Tech</span><h2>Nexora</h2><p>Intelligence artificielle &amp; solutions numériques</p></div><span class="go">Voir le site <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
+    </a>
+    <a class="card rv" href="pulse-creative/" style="--c:#ff6a1a;--c2:#ff9a5c">
+      <div class="stage"><div class="screen"><div class="bar"><i></i><i></i><i></i></div><img src="previews/pulse-creative-d.webp" alt="Page d'accueil du site Pulse Creative" width="1200" height="750" loading="lazy"></div><div class="phone"><img src="previews/pulse-creative-m.webp" alt="" width="390" height="844" loading="lazy"></div></div>
+      <div class="info"><div><span class="n">05 · Agence créative</span><h2>Pulse Creative</h2><p>Agence de branding &amp; création</p></div><span class="go">Voir le site <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
+    </a>
+  </section>
+
+  <footer><span>© 2026 KSN Agency</span><span>Sites conçus et réalisés sur mesure</span></footer>
+</main>
+</body>
+</html>
