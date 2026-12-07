@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Maison Ferré — Barbier depuis 1962 · Marseille</title>
+<meta name="description" content="Maison Ferré, barbier traditionnel à Marseille depuis 1962 : coupe, taille de barbe, rasage à l'ancienne au coupe-chou.">
+<meta property="og:title" content="Maison Ferré — Barbier depuis 1962 · Marseille">
+<meta property="og:image" content="https://images.pexels.com/photos/9992819/pexels-photo-9992819.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop">
+<meta name="theme-color" content="#ebe3d3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23121110'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia' font-weight='bold' font-size='36' fill='%23c9a45c'%3EF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Oswald:wght@400;500;600&family=Karla:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* MAISON FERRÉ — l'affiche de barbier des années 60 : ivoire, noir, bordeaux, laiton. Photos en noir & blanc, titres condensés, filets doubles. */
+:root{--iv:#ebe3d3;--iv2:#f4eee2;--bk:#121110;--ox:#7a1f27;--brass:#b38a43;--mute:#6d665b;--line:rgba(18,17,16,.18)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--iv);color:var(--bk);font:16px/1.65 Karla,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:min(1220px,100% - 2*max(5vw,20px));margin-inline:auto}
+h1,h2,h3,.cond{font-family:Oswald,"Arial Narrow","Helvetica Neue",sans-serif;font-weight:600;text-transform:uppercase;line-height:.95;letter-spacing:.01em;margin:0}
+.it{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500;text-transform:none;letter-spacing:0;color:var(--ox)}
+p{margin:0}
+.k{font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--ox);font-weight:500}
+.lead{font-size:clamp(16px,1.45vw,18px);color:#3d3a34;max-width:56ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;font-family:Oswald,sans-serif;font-size:15px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;transition:background .3s,color .3s}
+.btn.bk{background:var(--bk);color:var(--iv)}.btn.bk:hover{background:var(--ox)}
+.btn.ox{background:var(--ox);color:var(--iv)}.btn.ox:hover{background:var(--bk)}
+.btn.ln{box-shadow:inset 0 0 0 1.5px var(--bk)}.btn.ln:hover{background:var(--bk);color:var(--iv)}
+.ph{position:relative;overflow:hidden;background:#cfc6b4}
+.ph img{color:transparent;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08) sepia(.12);transition:filter .7s,transform 1.2s cubic-bezier(.2,.7,.1,1)}
+.ph.x img{opacity:0}
+.color:hover img,.color.act img{filter:none}
+.rule{border:0;border-top:3px double var(--bk);margin:0}
+.pole{display:inline-block;width:14px;height:56px;border-radius:7px;border:2px solid var(--bk);background:repeating-linear-gradient(-45deg,var(--ox) 0 7px,var(--iv2) 7px 14px,#1d3a6b 14px 21px,var(--iv2) 21px 28px);background-size:100% 40px;animation:pole 1.6s linear infinite}
+@keyframes pole{to{background-position:0 40px}}
+
+/* header */
+.top{background:var(--bk);color:var(--iv);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-family:Oswald,sans-serif}
+.top .wrap{display:flex;justify-content:space-between;gap:12px;padding:9px 0}
+.top b{color:var(--brass);font-weight:500}
+header{position:sticky;top:0;z-index:50;background:var(--iv);border-bottom:3px double var(--bk)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:80px;gap:20px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo b{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:27px;line-height:1;letter-spacing:.01em}
+.logo small{display:block;font-family:Oswald,sans-serif;font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--ox);margin-top:3px}
+.logo .pole{height:44px;width:12px}
+nav.main{display:flex;gap:4px}
+nav.main a{font-family:Oswald,sans-serif;font-size:14px;letter-spacing:.16em;text-transform:uppercase;padding:8px 14px;transition:background .3s,color .3s}
+nav.main a:hover{color:var(--ox)}
+nav.main a.act{background:var(--bk);color:var(--iv)}
+.burger{display:none;width:46px;height:46px;border:1.5px solid var(--bk);place-items:center}
+.burger i,.burger i:before,.burger i:after{display:block;width:18px;height:2px;background:var(--bk);position:relative;transition:transform .3s,background .3s}
+.burger i:before,.burger i:after{content:"";position:absolute;left:0}.burger i:before{top:-6px}.burger i:after{top:6px}
+.menu .burger i{background:transparent}.menu .burger i:before{transform:translateY(6px) rotate(45deg)}.menu .burger i:after{transform:translateY(-6px) rotate(-45deg)}
+.drawer{position:fixed;inset:0;z-index:45;background:var(--bk);color:var(--iv);padding:150px max(6vw,24px) 40px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.menu .drawer{opacity:1;visibility:visible}
+.menu header{z-index:60}
+.drawer a{font-family:Oswald,sans-serif;font-weight:600;font-size:clamp(36px,10vw,52px);text-transform:uppercase;line-height:1.2;border-bottom:1px solid rgba(235,227,211,.15);padding:6px 0}
+.drawer a.act{color:var(--brass)}
+.drawer .btn{margin-top:auto}
+@media(max-width:980px){nav.main,.hd>.btn{display:none}.burger{display:grid}}
+
+.view{display:none}.view.on{display:block;animation:vin .5s ease both}
+@keyframes vin{from{opacity:0}}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.7,.1,1),transform .9s cubic-bezier(.2,.7,.1,1)}
+.js .rv.seen{opacity:1;transform:none}
+.d1{transition-delay:.1s!important}.d2{transition-delay:.2s!important}.d3{transition-delay:.3s!important}
+section{padding:clamp(70px,9vw,120px) 0}
+.ph-head{padding:clamp(60px,9vw,110px) 0 clamp(36px,5vw,60px);text-align:center}
+.ph-head h1{font-size:clamp(56px,10vw,150px);margin-top:14px}
+.ph-head .it{display:block;font-size:.42em;margin-top:6px}
+.ph-head .lead{margin:22px auto 0;text-align:center}
+.ph-head .rule{margin-top:50px}
+
+/* hero */
+.hero{padding:clamp(40px,6vw,70px) 0 0}
+.hero .grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(30px,5vw,70px);align-items:stretch}
+.hero h1{font-size:clamp(64px,10.4vw,168px);line-height:.86}
+.hero h1 .it{display:block;font-size:.4em;line-height:1.15;margin:8px 0 4px;white-space:nowrap}
+.hero .lead{margin-top:26px}
+.hero .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px}
+.badge{display:flex;align-items:center;gap:18px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.badge .seal{flex:none;width:92px;height:92px;border-radius:50%;border:2px solid var(--bk);display:grid;place-items:center;text-align:center;font-family:Oswald,sans-serif;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;line-height:1.3;position:relative}
+.badge .seal:before{content:"";position:absolute;inset:5px;border-radius:50%;border:1px solid var(--bk)}
+.badge .seal b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:24px;letter-spacing:0}
+.badge p{font-size:14.5px;color:var(--mute)}
+.hero .pic{position:relative;min-height:540px}
+.hero .pic .ph{position:absolute;inset:0}
+.hero .ticket{position:absolute;left:-30px;bottom:34px;background:var(--iv2);border:1.5px solid var(--bk);padding:16px 20px;box-shadow:8px 8px 0 var(--bk);transform:rotate(-2deg)}
+.hero .ticket span{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);font-family:Oswald,sans-serif}
+.hero .ticket b{display:block;font-family:Oswald,sans-serif;font-weight:600;font-size:26px;text-transform:uppercase;line-height:1.1}
+.hero .ticket i{font-style:normal;color:var(--ox)}
+
+/* ticker */
+.tick{background:var(--bk);color:var(--iv);overflow:hidden;white-space:nowrap;padding:18px 0;margin-top:clamp(50px,7vw,90px)}
+.tick div{display:inline-flex;gap:34px;animation:mq 30s linear infinite;font-family:Oswald,sans-serif;font-size:clamp(22px,3vw,34px);text-transform:uppercase;letter-spacing:.06em}
+.tick span{display:inline-flex;align-items:center;gap:34px}.tick span:after{content:"✂";color:var(--brass)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* trio */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1.5px solid var(--bk)}
+.trio a{display:flex;flex-direction:column;border-right:1.5px solid var(--bk);background:var(--iv2);transition:background .35s,color .35s}
+.trio a:last-child{border-right:0}
+.trio .ph{aspect-ratio:4/3.4}
+.trio .t{padding:24px 24px 26px;display:flex;justify-content:space-between;align-items:end;gap:12px}
+.trio h3{font-size:clamp(28px,2.8vw,38px)}
+.trio p{font-size:14px;color:var(--mute);margin-top:6px}
+.trio b{font-family:"Playfair Display",Georgia,serif;font-size:32px;color:var(--ox);white-space:nowrap}
+.trio a:hover{background:var(--bk);color:var(--iv)}.trio a:hover p{color:#bdb4a4}.trio a:hover b{color:var(--brass)}
+.trio a:hover img{filter:none}
+
+/* story */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.story h2{font-size:clamp(46px,6vw,86px)}
+.story h2 .it{display:block;font-size:.5em;margin-top:8px}
+.story .lead{margin-top:22px}
+.story .pics{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+.story .pics .ph:first-child{aspect-ratio:3/4;grid-row:span 2}
+.story .pics .ph{aspect-ratio:1}
+.years{display:flex;gap:34px;margin-top:34px;flex-wrap:wrap}
+.years b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:46px;line-height:1;color:var(--ox)}
+.years span{font-size:13.5px;color:var(--mute)}
+
+/* reviews */
+.revs{background:var(--bk);color:var(--iv)}
+.revs .g{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px);margin-top:40px}
+.revs h2{font-size:clamp(46px,6vw,80px);text-align:center}
+.revs h2 .it{color:var(--brass)}
+.rev{border-top:1px solid rgba(235,227,211,.25);padding-top:22px}
+.rev .st{color:var(--brass);letter-spacing:.2em}
+.rev p{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:20px;line-height:1.45;margin-top:10px}
+.rev span{display:block;margin-top:14px;font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#a9a090}
+
+/* prestations */
+.price{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px)}
+.price h2{font-size:clamp(34px,3.6vw,48px);display:flex;align-items:center;gap:14px;padding-bottom:14px;border-bottom:3px double var(--bk)}
+.price h2 small{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500;font-size:18px;text-transform:none;color:var(--ox);letter-spacing:0}
+.pl{list-style:none;margin:10px 0 0;padding:0}
+.pl li{padding:16px 0;border-bottom:1px dashed var(--line)}
+.pl .r{display:flex;align-items:baseline;gap:10px}
+.pl .r b{font-family:Oswald,sans-serif;font-weight:500;font-size:20px;text-transform:uppercase;letter-spacing:.04em}
+.pl .r i{flex:1;border-bottom:2px dotted rgba(18,17,16,.35);transform:translateY(-4px)}
+.pl .r em{font-style:normal;font-family:"Playfair Display",Georgia,serif;font-size:24px;color:var(--ox)}
+.pl p{font-size:14px;color:var(--mute);margin-top:4px}
+.pl p span{font-family:Oswald,sans-serif;letter-spacing:.1em;font-size:12.5px;text-transform:uppercase;color:var(--bk);margin-right:8px}
+.card-gift{margin-top:70px;display:grid;grid-template-columns:auto 1fr auto;gap:30px;align-items:center;border:1.5px solid var(--bk);padding:30px;background:var(--iv2);box-shadow:10px 10px 0 var(--bk)}
+.card-gift h3{font-size:clamp(28px,3vw,40px)}
+.card-gift p{color:var(--mute);margin-top:6px}
+
+/* barbiers */
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,30px)}
+.bb{border:1.5px solid var(--bk);background:var(--iv2)}
+.bb .ph{aspect-ratio:4/4.6;border-bottom:1.5px solid var(--bk)}
+.bb .t{padding:22px}
+.bb h3{font-size:34px}
+.bb .it{font-size:18px;display:block;margin-top:6px}
+.bb p{font-size:14.5px;color:var(--mute);margin-top:10px}
+.bb .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.bb .tags span{font-family:Oswald,sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);padding:4px 9px}
+.bb .btn{width:100%;margin-top:18px;min-height:46px}
+
+/* reservation */
+.bk-wrap{display:grid;grid-template-columns:280px 1fr;gap:clamp(24px,4vw,60px);align-items:start}
+.steps{list-style:none;margin:0;padding:0;position:sticky;top:110px;border-left:1.5px solid var(--bk)}
+.steps li{padding:12px 0 12px 22px;position:relative;font-family:Oswald,sans-serif;font-size:16px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.steps li:before{content:attr(data-s);position:absolute;left:-15px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--iv);border:1.5px solid var(--bk);display:grid;place-items:center;font-size:13px;color:var(--bk)}
+.steps li.on{color:var(--bk)}.steps li.on:before{background:var(--bk);color:var(--iv)}
+.steps li.ok:before{content:"✓";background:var(--ox);border-color:var(--ox);color:var(--iv)}
+.steps li small{display:block;font-family:Karla,sans-serif;font-size:13px;letter-spacing:0;text-transform:none;color:var(--ox);margin-top:2px}
+.panel{display:none;animation:vin .4s both}.panel.on{display:block}
+.panel h2{font-size:clamp(34px,4vw,52px);margin-bottom:22px}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.opts button{text-align:left;border:1.5px solid var(--bk);background:var(--iv2);padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px;transition:background .25s,color .25s}
+.opts button b{font-family:Oswald,sans-serif;font-weight:500;font-size:19px;text-transform:uppercase;letter-spacing:.04em;display:block}
+.opts button small{font-size:13.5px;color:var(--mute)}
+.opts button em{font-style:normal;font-family:"Playfair Display",Georgia,serif;font-size:24px;color:var(--ox);white-space:nowrap}
+.opts button:hover,.opts button.on{background:var(--bk);color:var(--iv)}.opts button:hover small,.opts button.on small{color:#bdb4a4}.opts button:hover em,.opts button.on em{color:var(--brass)}
+.who{grid-template-columns:repeat(4,1fr)}
+.who button{flex-direction:column;align-items:flex-start;padding:0;overflow:hidden}
+.who button .ph{width:100%;aspect-ratio:1;border-bottom:1.5px solid var(--bk)}
+.who button div{padding:12px 14px 14px}
+.cal{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:thin}
+.cal button{flex:0 0 74px;border:1.5px solid var(--bk);padding:10px 0;text-align:center;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.1em;font-size:12.5px;background:var(--iv2)}
+.cal button b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:26px;letter-spacing:0}
+.cal button.on{background:var(--bk);color:var(--iv)}
+.cal button:disabled{opacity:.35;cursor:not-allowed}
+.times{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:20px}
+.times button{border:1.5px solid var(--bk);padding:12px 0;font-family:Oswald,sans-serif;font-size:16px;background:var(--iv2)}
+.times button.on{background:var(--ox);border-color:var(--ox);color:var(--iv)}
+.times button:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fields input{font:inherit;font-size:16px;border:1.5px solid var(--bk);background:var(--iv2);padding:14px 16px;border-radius:0}
+.recap{margin-top:20px;border:1.5px dashed var(--bk);padding:18px 20px;font-size:15px;line-height:1.8}
+.recap b{font-family:Oswald,sans-serif;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:26px}
+.okmsg{text-align:center;padding:40px 0}
+.okmsg .pole{height:80px;width:18px;border-radius:9px}
+.okmsg h2{margin-top:20px}
+
+/* galerie */
+.gal{columns:3;column-gap:14px}
+.gal .ph{break-inside:avoid;margin-bottom:14px;cursor:pointer}
+.gal .ph:nth-child(3n+1){aspect-ratio:3/4}.gal .ph:nth-child(3n+2){aspect-ratio:1}.gal .ph:nth-child(3n){aspect-ratio:4/5}
+.gal .ph span{position:absolute;left:12px;bottom:12px;background:var(--iv2);padding:5px 10px;font-family:Oswald,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+.gal .ph:hover span{opacity:1;transform:none}
+.gal .ph:hover img{transform:scale(1.04)}
+.hint{text-align:center;font-family:"Playfair Display",Georgia,serif;font-style:italic;color:var(--mute);margin-bottom:26px}
+
+/* contact */
+.ct{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,70px);align-items:start}
+.hours{border:1.5px solid var(--bk);background:var(--iv2)}
+.hours div{display:flex;justify-content:space-between;padding:15px 22px;border-bottom:1px dashed var(--line);font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.1em;font-size:15px}
+.hours div:last-child{border-bottom:0}
+.hours div.today{background:var(--bk);color:var(--iv)}
+.hours div span:last-child{color:var(--ox)}.hours div.today span:last-child{color:var(--brass)}
+.addr h3{font-size:clamp(30px,3vw,42px)}
+.addr p{color:var(--mute);margin-top:8px}
+.addr .ph{aspect-ratio:16/11;margin-top:26px;border:1.5px solid var(--bk)}
+
+footer{background:var(--bk);color:var(--iv);padding:70px 0 calc(40px + env(safe-area-inset-bottom))}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+.ft h4{margin:0 0 12px;font-family:Oswald,sans-serif;font-weight:500;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--brass)}
+.ft p,.ft a{display:block;font-size:14.5px;color:#cfc6b4;line-height:1.9}
+.ft .logo{display:flex}.ft .logo b{font-size:34px}
+.legal{margin-top:50px;padding-top:22px;border-top:1px solid rgba(235,227,211,.15);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12.5px;color:#9a9182}
+
+@media(max-width:980px){
+ .top .wrap span:last-child{display:none}
+ .hero .grid,.story,.price,.ct{grid-template-columns:1fr}
+ .hero .pic{min-height:0;aspect-ratio:4/4.2}
+ .hero .ticket{left:14px}
+ .trio{grid-template-columns:1fr}.trio a{border-right:0;border-bottom:1.5px solid var(--bk)}.trio a:last-child{border-bottom:0}
+ .revs .g{grid-template-columns:1fr}
+ .team{grid-template-columns:repeat(2,1fr)}
+ .bk-wrap{grid-template-columns:1fr}
+ .steps{position:static;display:flex;border-left:0;border-top:1.5px solid var(--bk);margin-top:16px}
+ .steps li{flex:1;padding:22px 2px 6px;font-size:11.5px;letter-spacing:.06em;text-align:center}
+ .steps li:before{left:50%;top:-15px;transform:translateX(-50%)}
+ .steps li small{display:none}
+ .who{grid-template-columns:repeat(2,1fr)}
+ .gal{columns:2}
+ .card-gift{grid-template-columns:1fr;box-shadow:6px 6px 0 var(--bk)}
+ .ft{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+ .top .wrap{justify-content:center}
+ .top .wrap span:first-child{display:none}
+ .hero h1{font-size:clamp(60px,18vw,84px)}
+ .ph-head h1{font-size:clamp(40px,12.4vw,64px)}
+ .top .wrap{font-size:11px;letter-spacing:.1em}
+ .hero .ctas .btn{flex:1 1 100%}
+ .badge .seal{width:80px;height:80px}
+ .story .pics{grid-template-columns:1fr 1fr}
+ .team{grid-template-columns:1fr}
+ .opts{grid-template-columns:1fr}
+ .who{grid-template-columns:repeat(2,1fr)}
+ .times{grid-template-columns:repeat(4,1fr)}
+ .fields{grid-template-columns:1fr}
+ .nav2 .btn{flex:1;padding:0 12px}
+ .gal{columns:2;column-gap:10px}.gal .ph{margin-bottom:10px}
+ .ft{grid-template-columns:1fr}
+ .pl .r b{font-size:18px}
+ .years{gap:24px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span>Sans rendez-vous le mardi matin</span><span id="openTop">Ouvert aujourd'hui · <b>9 h – 19 h</b></span><span>Cours Julien · Marseille</span></div></div>
+<header><div class="wrap hd">
+  <a href="#accueil" class="logo"><span class="pole" aria-hidden="true"></span><span><b>Maison Ferré</b><small>Barbier · depuis 1962</small></span></a>
+  <nav class="main"><a href="#accueil" data-nav>Accueil</a><a href="#prestations" data-nav>Prestations</a><a href="#barbiers" data-nav>Barbiers</a><a href="#galerie" data-nav>Galerie</a><a href="#contact" data-nav>Contact</a></nav>
+  <a class="btn ox" href="#reserver">Prendre rendez-vous</a>
+  <button class="burger" aria-label="Menu"><i></i></button>
+</div></header>
+<div class="drawer"><a href="#accueil" data-nav>Accueil</a><a href="#prestations" data-nav>Prestations</a><a href="#barbiers" data-nav>Barbiers</a><a href="#galerie" data-nav>Galerie</a><a href="#contact" data-nav>Contact</a><a class="btn ox" href="#reserver">Prendre rendez-vous</a></div>
+
+<main>
+<!-- ACCUEIL -->
+<div class="view" data-view="accueil">
+  <section class="hero"><div class="wrap grid">
+    <div>
+      <span class="k rv">Barbier traditionnel · Marseille</span>
+      <h1 class="rv d1">La coupe<span class="it">se transmet comme</span>un métier.</h1>
+      <p class="lead rv d2">Trois générations de barbiers au même comptoir. Coupe aux ciseaux, taille de barbe à la serviette chaude et rasage à l'ancienne au coupe-chou, dans un salon qui n'a presque pas changé depuis 1962.</p>
+      <div class="ctas rv d3"><a class="btn bk" href="#reserver">Réserver un fauteuil</a><a class="btn ln" href="#prestations">Les tarifs</a></div>
+      <div class="badge rv d3"><div class="seal"><span><b>1962</b>Marseille</span></div><p>Fondée par Antoine Ferré, la maison est aujourd'hui tenue par son petit-fils Hugo et deux barbiers formés au salon.</p></div>
+    </div>
+    <div class="pic rv d1">
+      <div class="ph color"><img src="https://images.pexels.com/photos/9992819/pexels-photo-9992819.jpeg?auto=compress&cs=tinysrgb&w=1300" alt="Client barbu chez le barbier" fetchpriority="high"></div>
+      <div class="ticket"><span>Le classique</span><b>Coupe + barbe <i>· 48 €</i></b></div>
+    </div>
+  </div>
+  <div class="tick" aria-hidden="true"><div><span>Coupe aux ciseaux</span><span>Rasage au coupe-chou</span><span>Serviette chaude</span><span>Taille de barbe</span><span>Coupe aux ciseaux</span><span>Rasage au coupe-chou</span><span>Serviette chaude</span><span>Taille de barbe</span></div></div>
+  </section>
+
+  <section style="padding-top:0"><div class="wrap">
+    <div class="trio">
+      <a href="#prestations" class="rv"><div class="ph"><img src="https://images.pexels.com/photos/32329615/pexels-photo-32329615.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Coupe aux ciseaux" loading="lazy"></div><div class="t"><div><h3>La coupe</h3><p>Ciseaux ou tondeuse, shampoing, coiffage</p></div><b>29 €</b></div></a>
+      <a href="#prestations" class="rv d1"><div class="ph"><img src="https://images.pexels.com/photos/41122205/pexels-photo-41122205.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Taille de barbe" loading="lazy"></div><div class="t"><div><h3>La barbe</h3><p>Taille, contours au rasoir, huile</p></div><b>22 €</b></div></a>
+      <a href="#prestations" class="rv d2"><div class="ph"><img src="https://images.pexels.com/photos/1319461/pexels-photo-1319461.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Rasage au coupe-chou" loading="lazy"></div><div class="t"><div><h3>Le rasage</h3><p>Coupe-chou, serviettes chaudes, baume</p></div><b>35 €</b></div></a>
+    </div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="wrap story">
+    <div>
+      <span class="k rv">L'histoire</span>
+      <h2 class="rv d1">Le même fauteuil<span class="it">depuis soixante ans</span></h2>
+      <p class="lead rv d2">Antoine ouvre le salon en 1962 avec deux fauteuils Belmont et un miroir rapporté de Naples. Ils sont toujours là. Entre-temps, son fils puis son petit-fils ont repris les ciseaux, en gardant la même règle : prendre le temps.</p>
+      <div class="years rv d3"><div><b data-n="64">64</b><span>ans de métier</span></div><div><b data-n="3">3</b><span>générations</span></div><div><b data-n="45">45</b><span>minutes par client</span></div></div>
+    </div>
+    <div class="pics">
+      <div class="ph rv"><img src="https://images.pexels.com/photos/16997937/pexels-photo-16997937.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Barbier au travail" loading="lazy"></div>
+      <div class="ph rv d1"><img src="https://images.pexels.com/photos/18702143/pexels-photo-18702143.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Fauteuil de barbier" loading="lazy"></div>
+      <div class="ph rv d2"><img src="https://images.pexels.com/photos/7922651/pexels-photo-7922651.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Enseigne de barbier" loading="lazy"></div>
+    </div>
+  </div></section>
+
+  <section class="revs"><div class="wrap">
+    <h2 class="rv">Ils en <span class="it">parlent</span></h2>
+    <div class="g">
+      <div class="rev rv"><span class="st">★★★★★</span><p>« Le meilleur rasage de ma vie. On ressort avec l'impression d'avoir pris une heure de vacances. »</p><span>Karim · client depuis 2018</span></div>
+      <div class="rev rv d1"><span class="st">★★★★★</span><p>« Hugo écoute vraiment ce qu'on veut. Mon dégradé tient trois semaines sans bouger. »</p><span>Léo · client depuis 2022</span></div>
+      <div class="rev rv d2"><span class="st">★★★★★</span><p>« J'y emmène mon fils, comme mon père m'y emmenait. Rien n'a changé, et c'est tant mieux. »</p><span>Pierre · client depuis 1994</span></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- PRESTATIONS -->
+<div class="view" data-view="prestations">
+  <div class="wrap ph-head"><span class="k rv">La carte du salon</span><h1 class="rv d1">Prestations<span class="it">&amp; tarifs</span></h1><p class="lead rv d2">Toutes nos prestations comprennent un diagnostic, une serviette chaude et un coiffage. Paiement par carte ou espèces.</p><hr class="rule rv"></div>
+  <section style="padding-top:20px"><div class="wrap">
+    <div class="price">
+      <div class="rv"><h2>Cheveux <small>coupe &amp; coiffage</small></h2><ul class="pl">
+        <li><div class="r"><b>Coupe classique</b><i></i><em>29 €</em></div><p><span>30 min</span>Ciseaux, finitions tondeuse, shampoing.</p></li>
+        <li><div class="r"><b>Dégradé américain</b><i></i><em>32 €</em></div><p><span>40 min</span>Fondu à zéro, contours au rasoir.</p></li>
+        <li><div class="r"><b>Coupe longue</b><i></i><em>38 €</em></div><p><span>45 min</span>Pour cheveux mi-longs à longs, aux ciseaux.</p></li>
+        <li><div class="r"><b>Coupe enfant</b><i></i><em>19 €</em></div><p><span>20 min</span>Jusqu'à 12 ans, avec une sucette.</p></li>
+      </ul></div>
+      <div class="rv d1"><h2>Barbe <small>taille &amp; rasage</small></h2><ul class="pl">
+        <li><div class="r"><b>Taille de barbe</b><i></i><em>22 €</em></div><p><span>25 min</span>Mise en forme, contours au coupe-chou, huile.</p></li>
+        <li><div class="r"><b>Rasage traditionnel</b><i></i><em>35 €</em></div><p><span>40 min</span>Serviettes chaudes, mousse au blaireau, coupe-chou.</p></li>
+        <li><div class="r"><b>Coupe + barbe</b><i></i><em>48 €</em></div><p><span>60 min</span>Le classique de la maison.</p></li>
+        <li><div class="r"><b>Le grand soin</b><i></i><em>65 €</em></div><p><span>80 min</span>Coupe, rasage, soin du visage et massage crânien.</p></li>
+      </ul></div>
+    </div>
+    <div class="card-gift rv"><span class="pole" aria-hidden="true"></span><div><h3>Le bon cadeau Ferré</h3><p>Une coupe, un rasage ou le grand soin, à offrir dans un joli coffret en carton kraft. Valable un an.</p></div><a class="btn bk" href="#contact">L'offrir</a></div>
+  </div></section>
+</div>
+
+<!-- BARBIERS -->
+<div class="view" data-view="barbiers">
+  <div class="wrap ph-head"><span class="k rv">L'équipe</span><h1 class="rv d1">Les barbiers<span class="it">du salon</span></h1><p class="lead rv d2">Trois fauteuils, trois mains sûres. Vous pouvez choisir votre barbier en réservant.</p><hr class="rule rv"></div>
+  <section style="padding-top:20px"><div class="wrap team">
+    <article class="bb rv"><div class="ph color"><img src="https://images.pexels.com/photos/16997937/pexels-photo-16997937.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Hugo Ferré" loading="lazy"></div><div class="t"><h3>Hugo Ferré</h3><span class="it">le petit-fils</span><p>Formé au salon par son père, Hugo a repris la maison en 2015. Spécialiste des coupes aux ciseaux et du rasage.</p><div class="tags"><span>Ciseaux</span><span>Rasage</span><span>Coupe longue</span></div><a class="btn bk" href="#reserver" data-who="Hugo">Réserver avec Hugo</a></div></article>
+    <article class="bb rv d1"><div class="ph color"><img src="https://images.pexels.com/photos/8867400/pexels-photo-8867400.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Marcel" loading="lazy"></div><div class="t"><h3>Marcel</h3><span class="it">le plus ancien</span><p>Trente ans de fauteuil, une mémoire de toutes les coupes du quartier. Il a formé Hugo.</p><div class="tags"><span>Classique</span><span>Barbe</span><span>Enfants</span></div><a class="btn bk" href="#reserver" data-who="Marcel">Réserver avec Marcel</a></div></article>
+    <article class="bb rv d2"><div class="ph color"><img src="https://images.pexels.com/photos/28743778/pexels-photo-28743778.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Inès" loading="lazy"></div><div class="t"><h3>Inès</h3><span class="it">la précision</span><p>Arrivée en 2021 d'un salon parisien, Inès signe les dégradés les plus nets du Cours Julien.</p><div class="tags"><span>Dégradés</span><span>Contours</span><span>Barbe</span></div><a class="btn bk" href="#reserver" data-who="Inès">Réserver avec Inès</a></div></article>
+  </div></section>
+</div>
+
+<!-- RESERVER -->
+<div class="view" data-view="reserver">
+  <div class="wrap ph-head"><span class="k rv">Rendez-vous</span><h1 class="rv d1">Réserver<span class="it">un fauteuil</span></h1><hr class="rule rv"></div>
+  <section style="padding-top:30px"><div class="wrap bk-wrap">
+    <ol class="steps" id="steps"><li data-s="1" class="on">Prestation<small></small></li><li data-s="2">Barbier<small></small></li><li data-s="3">Créneau<small></small></li><li data-s="4">Vous<small></small></li></ol>
+    <div>
+      <div class="panel on" data-p="1"><h2>Quelle prestation ?</h2><div class="opts" id="o1"></div></div>
+      <div class="panel" data-p="2"><h2>Avec qui ?</h2><div class="opts who" id="o2"></div><div class="nav2"><button class="btn ln" data-back>Retour</button></div></div>
+      <div class="panel" data-p="3"><h2>Quel créneau ?</h2><div class="cal" id="cal"></div><div class="times" id="times"></div><div class="nav2"><button class="btn ln" data-back>Retour</button><button class="btn bk" id="toS4" disabled style="opacity:.4">Continuer</button></div></div>
+      <div class="panel" data-p="4"><h2>Vos coordonnées</h2><form id="bkf" novalidate><div class="fields"><input placeholder="Prénom et nom" required id="fn" autocomplete="name"><input type="tel" placeholder="Téléphone" required autocomplete="tel"></div><div class="recap" id="recap"></div><div class="nav2"><button class="btn ln" type="button" data-back>Retour</button><button class="btn ox" type="submit">Confirmer</button></div></form></div>
+      <div class="panel" data-p="5"><div class="okmsg"><span class="pole" aria-hidden="true"></span><h2>C'est <span class="it">réservé</span></h2><p class="lead" style="margin:16px auto 0;text-align:center" id="okTxt"></p><a class="btn bk" style="margin-top:28px" href="#accueil">Retour à l'accueil</a></div></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- GALERIE -->
+<div class="view" data-view="galerie">
+  <div class="wrap ph-head"><span class="k rv">Le salon en images</span><h1 class="rv d1">Galerie<span class="it">noir &amp; blanc</span></h1><hr class="rule rv"></div>
+  <section style="padding-top:20px"><div class="wrap">
+    <p class="hint rv">Passez sur une photo (ou touchez-la) pour la voir en couleur.</p>
+    <div class="gal" id="gal">
+      <div class="ph color rv"><img src="https://images.pexels.com/photos/4625626/pexels-photo-4625626.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Dégradé à la tondeuse" loading="lazy"><span>Dégradé</span></div>
+      <div class="ph color rv"><img src="https://images.pexels.com/photos/37764947/pexels-photo-37764947.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Le salon" loading="lazy"><span>Le salon</span></div>
+      <div class="ph color rv"><img src="https://images.pexels.com/photos/12464842/pexels-photo-12464842.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Contours au rasoir" loading="lazy"><span>Contours</span></div>
+      <div class="ph color rv"><img src="https://images.pexels.com/photos/3993307/pexels-photo-3993307.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Fauteuil en cuir" loading="lazy"><span>Fauteuil</span></div>
+      <div class="ph color rv"><img src="https://images.pexels.com/photos/9992819/pexels-photo-9992819.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Coupe et barbe" loading="lazy"><span>Coupe + barbe</span></div>
+      <div class="ph color rv"><img src="https://images.pexels.com/photos/1319461/pexels-photo-1319461.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Rasage au coupe-chou" loading="lazy"><span>Rasage</span></div>
+      <div class="ph color rv"><img src="https://images.pexels.com/photos/32329615/pexels-photo-32329615.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Coupe aux ciseaux" loading="lazy"><span>Ciseaux</span></div>
+      <div class="ph color rv"><img src="https://images.pexels.com/photos/7195805/pexels-photo-7195805.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Espace d'attente" loading="lazy"><span>L'attente</span></div>
+      <div class="ph color rv"><img src="https://images.pexels.com/photos/41122205/pexels-photo-41122205.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Taille de barbe" loading="lazy"><span>Barbe</span></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- CONTACT -->
+<div class="view" data-view="contact">
+  <div class="wrap ph-head"><span class="k rv">Nous trouver</span><h1 class="rv d1">Contact<span class="it">&amp; horaires</span></h1><hr class="rule rv"></div>
+  <section style="padding-top:20px"><div class="wrap ct">
+    <div class="addr rv"><h3>18 rue des Trois-Mages<br>13006 Marseille</h3><p>Métro Notre-Dame-du-Mont · Cours Julien<br>04 91 47 62 18 · salon@maison-ferre.fr</p><div class="ph color act"><img src="https://images.pexels.com/photos/37764947/pexels-photo-37764947.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="Intérieur du salon" loading="lazy"></div></div>
+    <div class="rv d1"><div class="hours" id="hours"></div><a class="btn ox" href="#reserver" style="width:100%;margin-top:18px">Prendre rendez-vous</a></div>
+  </div></section>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <div class="ft">
+    <div><a href="#accueil" class="logo"><span class="pole" aria-hidden="true"></span><span><b>Maison Ferré</b><small style="color:var(--brass)">Barbier · depuis 1962</small></span></a><p style="margin-top:16px;max-width:32ch">Coupe, barbe et rasage à l'ancienne, au cœur du Cours Julien.</p></div>
+    <div><h4>Adresse</h4><p>18 rue des Trois-Mages<br>13006 Marseille</p></div>
+    <div><h4>Horaires</h4><p>Mar → Ven · 9 h – 19 h<br>Sam · 8 h 30 – 18 h</p></div>
+    <div><h4>Le salon</h4><a href="#prestations">Prestations</a><a href="#barbiers">Barbiers</a><a href="#reserver">Rendez-vous</a></div>
+  </div>
+  <div class="legal"><span>© 2026 Maison Ferré · Barbier</span><span>Photographies : Pexels</span></div>
+</div></footer>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const views=$$('.view');let io;
+function reveal(){io&&io.disconnect();const els=$$('.view.on .rv:not(.seen)');if(!('IntersectionObserver'in window)){els.forEach(e=>e.classList.add('seen'));return}io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});els.forEach(e=>io.observe(e))}
+function count(){$$('.view.on [data-n]').forEach(el=>{if(el.dataset.done)return;el.dataset.done=1;const n=+el.dataset.n,t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/1300);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));p<1&&requestAnimationFrame(f)};requestAnimationFrame(f)})}
+function go(){const h=(location.hash||'#accueil').slice(1);const v=views.find(x=>x.dataset.view===h)||views[0];views.forEach(x=>x.classList.toggle('on',x===v));$$('[data-nav]').forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+v.dataset.view));document.body.classList.remove('menu');scrollTo(0,0);reveal();count()}
+addEventListener('hashchange',go);
+$('.burger').addEventListener('click',()=>document.body.classList.toggle('menu'));
+$$('img').forEach(i=>i.addEventListener('error',()=>i.parentElement.classList.add('x')));
+$$('#gal .ph').forEach(p=>p.addEventListener('click',()=>p.classList.toggle('act')));
+
+// hours
+const D=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+const H={0:null,1:null,2:'9 h – 19 h',3:'9 h – 19 h',4:'9 h – 19 h',5:'9 h – 20 h',6:'8 h 30 – 18 h'};
+const td=new Date().getDay();
+$('#hours').innerHTML=[2,3,4,5,6,0,1].map(d=>`<div class="${d===td?'today':''}"><span>${D[d]}${d===td?' · aujourd’hui':''}</span><span>${H[d]||'Fermé'}</span></div>`).join('');
+$('#openTop').innerHTML=H[td]?'Ouvert aujourd’hui · <b>'+H[td]+'</b>':'Fermé aujourd’hui · <b>réouverture mardi 9 h</b>';
+
+// booking
+const S=[['Coupe classique','30 min',29],['Dégradé américain','40 min',32],['Taille de barbe','25 min',22],['Rasage traditionnel','40 min',35],['Coupe + barbe','60 min',48],['Le grand soin','80 min',65]];
+const B=[['Hugo','16997937'],['Marcel','8867400'],['Inès','28743778'],['Peu importe','']];
+const st={s:null,b:null,d:null,t:null};
+const px=id=>`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=400`;
+$('#o1').innerHTML=S.map((s,i)=>`<button data-i="${i}"><span><b>${s[0]}</b><small>${s[1]}</small></span><em>${s[2]} €</em></button>`).join('');
+$('#o2').innerHTML=B.map((b,i)=>`<button data-i="${i}">${b[1]?`<span class="ph"><img src="${px(b[1])}" alt="${b[0]}" loading="lazy"></span>`:`<span class="ph" style="display:grid;place-items:center;font-family:Playfair Display,Georgia,serif;font-size:44px;color:var(--ox);background:var(--iv)">?</span>`}<div><b>${b[0]}</b><small>${b[1]?'barbier':'le premier disponible'}</small></div></button>`).join('');
+function show(n){$$('.panel').forEach(p=>p.classList.toggle('on',+p.dataset.p===n));$$('#steps li').forEach((l,i)=>{l.classList.toggle('on',i+1===n);l.classList.toggle('ok',i+1<n)});const top=$('.view.on .bk-wrap');top&&scrollTo({top:top.getBoundingClientRect().top+scrollY-120,behavior:'smooth'})}
+const sm=$$('#steps small');
+$$('#o1 button').forEach(b=>b.onclick=()=>{st.s=S[b.dataset.i];$$('#o1 button').forEach(x=>x.classList.toggle('on',x===b));sm[0].textContent=st.s[0];show(2)});
+$$('#o2 button').forEach(b=>b.onclick=()=>{st.b=B[b.dataset.i][0];$$('#o2 button').forEach(x=>x.classList.toggle('on',x===b));sm[1].textContent=st.b;show(3)});
+$$('[data-back]').forEach(b=>b.onclick=()=>show(+$('.panel.on').dataset.p-1));
+const Ds=['dim','lun','mar','mer','jeu','ven','sam'];const cal=$('#cal');const base=new Date();base.setHours(0,0,0,0);
+for(let i=0;i<14;i++){const d=new Date(base);d.setDate(base.getDate()+i);const b=document.createElement('button');b.type='button';b.innerHTML=`${Ds[d.getDay()]}<b>${d.getDate()}</b>`;b.disabled=!H[d.getDay()];b.onclick=()=>{st.d=d;st.t=null;$$('button',cal).forEach(x=>x.classList.toggle('on',x===b));times();chk()};cal.appendChild(b)}
+function times(){const T=['9:00','9:45','10:30','11:15','12:00','14:00','14:45','15:30','16:15','17:00','17:45','18:30'];$('#times').innerHTML=T.map((t,i)=>`<button type="button" ${((st.d.getDate()+i*7)%4===0)?'disabled':''}>${t.replace(':',' h ')}</button>`).join('');$$('#times button').forEach(b=>b.onclick=()=>{st.t=b.textContent;$$('#times button').forEach(x=>x.classList.toggle('on',x===b));chk()})}
+function chk(){const ok=st.d&&st.t;const b=$('#toS4');b.disabled=!ok;b.style.opacity=ok?1:.4}
+const M=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const when=()=>D[st.d.getDay()].toLowerCase()+' '+st.d.getDate()+' '+M[st.d.getMonth()]+' à '+st.t;
+$('#toS4').onclick=()=>{sm[2].textContent=st.d.getDate()+' '+M[st.d.getMonth()].slice(0,4)+'. · '+st.t;$('#recap').innerHTML=`<b>${st.s[0]}</b> · ${st.s[1]} · ${st.s[2]} €<br>Avec <b>${st.b}</b>, ${when()}`;show(4)};
+$('#bkf').addEventListener('submit',e=>{e.preventDefault();if(!$('#fn').value.trim()){$('#fn').focus();$('#fn').style.borderColor='var(--ox)';return}$('#okTxt').textContent=`${st.s[0]} avec ${st.b}, ${when()}. Un SMS de rappel vous sera envoyé la veille.`;show(5)});
+$$('[data-who]').forEach(a=>a.addEventListener('click',()=>{setTimeout(()=>{},0)}));
+
+go();
+})();
+</script>
+</body>
+</html>
