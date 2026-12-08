@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ÉLAN — Mode homme, femme, enfant · Paris</title>
+<meta name="description" content="ÉLAN, maison de mode parisienne. Des essentiels pensés pour durer, pour homme, femme et enfant.">
+<meta property="og:title" content="ÉLAN — Mode homme, femme, enfant">
+<meta property="og:image" content="https://images.pexels.com/photos/34609625/pexels-photo-34609625.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop">
+<meta name="theme-color" content="#ebe9e4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial' font-weight='700' font-size='36' fill='%23ebe9e4'%3EÉ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
+<style>
+/* ÉLAN — e-shop de mode monochrome : bandeau noir, menu classique logo au centre, nom de marque géant derrière le mannequin, bande noire des univers. Tout en noir, blanc cassé et gris. */
+:root{--paper:#ebe9e4;--paper2:#dedbd4;--ink:#111;--mute:#6d6a66;--line:rgba(17,17,17,.14)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3{font-weight:600;letter-spacing:-.01em;line-height:1;margin:0}
+p{margin:0}
+.ph{position:relative;overflow:hidden;background:var(--paper2)}
+.ph img{color:transparent;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:transform 1.2s cubic-bezier(.2,.7,.1,1)}
+.ph.x img{opacity:0}
+.sp{font-size:12px;font-weight:500;letter-spacing:.3em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 30px;background:var(--ink);color:var(--paper);font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;transition:background .3s,color .3s}
+.btn:hover{background:#333}
+.lk{display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding-bottom:4px;border-bottom:1px solid currentColor;white-space:nowrap}
+.wrap{padding-inline:clamp(16px,5vw,80px)}
+
+/* bandeau + menu */
+.strip{display:flex;justify-content:space-between;gap:16px;padding:9px clamp(16px,2.4vw,28px);background:var(--ink);color:#d8d5cf;font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+.strip nav{display:flex;gap:10px}.strip nav span{opacity:.4}
+.head{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;height:78px;padding:0 clamp(16px,2.4vw,28px);background:rgba(235,233,228,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:box-shadow .3s}
+.head.sh{box-shadow:0 1px 0 var(--line)}
+.head .l{display:flex;gap:clamp(16px,2vw,30px)}
+.head .l a{font-size:12.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;position:relative;padding:4px 0}
+.head .l a:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ink);transform:scaleX(0);transition:transform .3s}
+.head .l a:hover:after,.head .l a.act:after{transform:none}
+.logo{font-size:clamp(28px,2.6vw,36px);font-weight:700;font-stretch:112%;letter-spacing:.06em;line-height:1}
+.head .r{display:flex;justify-content:flex-end;gap:clamp(12px,1.6vw,24px)}
+.head .r button,.head .r a{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+.head .r svg{width:18px;height:18px;flex:none}
+.head .r .t{white-space:nowrap}
+.burger{display:none}
+.head .l .mo{display:none}
+
+.view{display:none}.view.on{display:block;animation:fi .5s ease both}
+@keyframes fi{from{opacity:0}}
+
+/* hero */
+.hero{position:relative;height:min(calc(100svh - 112px),820px);min-height:560px;overflow:hidden}
+.hero .word{position:absolute;left:0;right:0;top:50%;transform:translateY(-46%);text-align:center;font-size:clamp(150px,27vw,440px);font-weight:600;font-stretch:108%;letter-spacing:-.02em;line-height:.8;color:var(--ink);user-select:none;white-space:nowrap}
+.hero .word span{display:inline-block;animation:rise 1.1s cubic-bezier(.2,.7,.1,1) both}
+.hero .word span:nth-child(2){animation-delay:.06s}.hero .word span:nth-child(3){animation-delay:.12s}.hero .word span:nth-child(4){animation-delay:.18s}
+@keyframes rise{from{transform:translateY(40%);opacity:0}}
+.hero .man{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:100%;width:min(46vw,560px);mix-blend-mode:multiply;background:transparent}
+.hero .man img{object-position:center top;filter:grayscale(1) contrast(1.15) brightness(1.12)}
+.hero .tl{position:absolute;left:clamp(16px,5vw,80px);top:clamp(30px,6vh,70px);line-height:2}
+.hero .tl:after{content:"";display:block;width:34px;height:1px;background:var(--ink);margin-top:10px}
+.hero .ctas{position:absolute;left:clamp(16px,5vw,80px);bottom:clamp(40px,9vh,90px);display:flex;align-items:center;gap:26px;z-index:2}
+.hero .br{position:absolute;right:clamp(16px,5vw,80px);bottom:clamp(40px,9vh,90px);text-align:right;line-height:2}
+.hero .br:after{content:"";display:block;width:34px;height:1px;background:var(--ink);margin:10px 0 0 auto}
+
+/* bande des univers */
+.band{background:var(--ink);color:var(--paper);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,50px);padding:clamp(34px,4vw,56px) clamp(16px,5vw,80px)}
+.uni{display:grid;grid-template-columns:120px 1fr;gap:22px;align-items:center}
+.uni .ph{aspect-ratio:4/5;background:#222}
+.uni:hover .ph img{transform:scale(1.06)}
+.uni h3{font-size:20px;letter-spacing:.06em}
+.uni p{font-size:13.5px;color:#b9b5ae;margin:8px 0 14px;max-width:18ch}
+/* nouvelle saison */
+.season{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:620px;background:#cfccc6;overflow:hidden}
+.season .txt{padding:clamp(40px,6vw,90px) clamp(16px,5vw,80px);display:flex;flex-direction:column;justify-content:center;gap:20px;position:relative;z-index:2}
+.season h2{font-size:clamp(70px,9vw,150px);font-weight:700;font-stretch:96%;line-height:.86;letter-spacing:-.03em}
+.season p{max-width:36ch;color:#3a3835}
+.season .ph{background:transparent}
+.season .ph img{object-position:center 20%}
+/* grille produits */
+.sec{padding:clamp(56px,7vw,100px) clamp(16px,5vw,80px)}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.sec-h h2{font-size:clamp(34px,4vw,58px);font-stretch:104%}
+.tabs{display:flex;gap:22px;flex-wrap:wrap}
+.tabs button{font-size:12.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding-bottom:4px;border-bottom:1px solid transparent}
+.tabs button.on{color:var(--ink);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 18px}
+.card{position:relative;cursor:pointer}
+.card .ph{aspect-ratio:3/4}
+.card:hover .ph img{transform:scale(1.04)}
+.card .alt{position:absolute;inset:0;opacity:0;transition:opacity .5s}
+.card:hover .alt{opacity:1}
+.card .heart{position:absolute;right:10px;top:10px;z-index:2;width:36px;height:36px;display:grid;place-items:center;background:rgba(235,233,228,.85)}
+.card .heart svg{width:17px;height:17px}
+.card .heart.on svg{fill:var(--ink)}
+.card .qa{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;min-height:42px;font-size:11.5px;transform:translateY(8px);opacity:0;transition:.3s}
+.card:hover .qa{opacity:1;transform:none}
+.card .nm{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font-size:13.5px}
+.card .nm b{font-weight:500}
+.card .nm span{color:var(--mute);white-space:nowrap}
+.card .sw{display:flex;gap:5px;margin-top:8px}.card .sw i{width:12px;height:12px;border-radius:50%;border:1px solid var(--line)}
+.card.hide{display:none}
+.tag{position:absolute;left:10px;top:10px;z-index:2;padding:4px 9px;background:var(--ink);color:var(--paper);font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+/* page collection */
+.ctop{display:grid;grid-template-columns:1.1fr 1fr;min-height:360px;background:var(--ink);color:var(--paper)}
+.ctop .txt{padding:clamp(30px,5vw,70px) clamp(16px,5vw,80px);display:flex;flex-direction:column;justify-content:end;gap:16px}
+.ctop h1{font-size:clamp(70px,11vw,170px);font-weight:700;font-stretch:110%;line-height:.82}
+.ctop p{color:#b9b5ae;max-width:42ch}
+.ctop .ph{background:#222}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 0 26px;border-bottom:1px solid var(--line);margin-bottom:30px}
+.bar select{font:inherit;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;background:transparent;border:1px solid var(--line);padding:10px 14px;color:var(--ink)}
+.bar .n{font-size:12.5px;color:var(--mute);letter-spacing:.08em;text-transform:uppercase}
+/* fiche produit */
+.pdp{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,4vw,70px);padding:clamp(24px,3vw,44px) clamp(16px,5vw,80px) 80px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gal .ph{aspect-ratio:3/4}
+.gal .ph:first-child{grid-column:1/-1;aspect-ratio:4/4.4}
+.info{position:sticky;top:100px;align-self:start}
+.crumb{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.info h1{font-size:clamp(34px,3.4vw,52px);font-stretch:104%;margin-top:14px}
+.info .pr{font-size:22px;margin-top:12px}
+.info .desc{margin-top:20px;color:#3a3835;max-width:46ch}
+.opt{margin-top:28px}
+.opt .lb{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+.szs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.szs button{height:48px;border:1px solid var(--line);font-size:13px;font-weight:500;transition:.2s}
+.szs button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.szs button[disabled]{color:#aaa;text-decoration:line-through;cursor:not-allowed}
+.cols{display:flex;gap:10px}.cols button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);outline-offset:3px}.cols button.on{outline:1px solid var(--ink)}
+.buy{display:grid;grid-template-columns:1fr 56px;gap:8px;margin-top:28px}
+.buy .btn{min-height:56px}
+.buy .heart{border:1px solid var(--ink);display:grid;place-items:center}.buy .heart svg{width:20px;height:20px}.buy .heart.on svg{fill:var(--ink)}
+.msg{min-height:22px;margin-top:10px;font-size:13px}
+.acc{margin-top:26px;border-top:1px solid var(--line)}
+.acc details{border-bottom:1px solid var(--line);padding:16px 0}
+.acc summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary:after{content:"+"}.acc details[open] summary:after{content:"−"}
+.acc p{margin-top:10px;color:#3a3835;font-size:14px}
+/* tiroirs */
+.veil{position:fixed;inset:0;z-index:50;background:rgba(17,17,17,.4);opacity:0;visibility:hidden;transition:.4s}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:51;width:min(430px,100%);background:var(--paper);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.d-cart .veil,.d-search .veil{opacity:1;visibility:visible}.d-cart #cart{transform:none}
+.drawer header{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid var(--line)}
+.drawer header h3{font-size:14px;letter-spacing:.2em;text-transform:uppercase}
+.drawer .x{font-size:24px;line-height:1}
+.lines{flex:1;overflow:auto;padding:6px 24px}
+.line{display:grid;grid-template-columns:76px 1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.line .ph{aspect-ratio:3/4}
+.line b{font-weight:500;font-size:14px}
+.line span{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
+.line .q{display:inline-flex;align-items:center;border:1px solid var(--line);margin-top:10px}.line .q button{width:30px;height:30px}.line .q output{min-width:22px;text-align:center;font-size:13px}
+.empty{padding:60px 0;text-align:center;color:var(--mute)}
+.drawer footer{padding:20px 24px 24px;border-top:1px solid var(--line)}
+.drawer .tot{display:flex;justify-content:space-between;font-size:16px;font-weight:600}
+.drawer .ship{font-size:12.5px;color:var(--mute);margin-top:6px}
+.drawer footer .btn{width:100%;margin-top:16px}
+.search{position:fixed;left:0;right:0;top:0;z-index:51;background:var(--paper);padding:26px clamp(16px,5vw,80px) 34px;transform:translateY(-102%);transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.d-search .search{transform:none}
+.search .row{display:flex;gap:14px;align-items:center;border-bottom:1px solid var(--ink)}
+.search input{flex:1;font:inherit;font-size:clamp(24px,3vw,40px);font-weight:500;border:0;background:transparent;padding:14px 0;outline:0}
+.sres{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:22px}
+.sres a{font-size:12.5px}.sres .ph{aspect-ratio:3/4;margin-bottom:6px}
+.sugg{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.sugg button{padding:8px 14px;border:1px solid var(--line);font-size:12.5px}
+.toast{position:fixed;left:50%;bottom:24px;z-index:60;transform:translate(-50%,200%);opacity:0;visibility:hidden;padding:14px 22px;background:var(--ink);color:var(--paper);font-size:13px;letter-spacing:.06em;transition:.4s}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+/* newsletter + pied */
+.nlb{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:end;padding:clamp(50px,6vw,80px) clamp(16px,5vw,80px);border-top:1px solid var(--line)}
+.nlb h2{font-size:clamp(30px,3.4vw,48px);font-stretch:104%}
+.nlb form{display:flex;border-bottom:1px solid var(--ink)}
+.nlb input{flex:1;font:inherit;font-size:16px;border:0;background:transparent;padding:14px 0;outline:0}
+.nlb form button{font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.foot{background:var(--ink);color:#b9b5ae;padding:50px clamp(16px,5vw,80px) calc(30px + env(safe-area-inset-bottom))}
+.foot .g{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:30px}
+.foot .logo{color:var(--paper)}
+.foot h4{margin:0 0 12px;font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--paper)}
+.foot a,.foot p{display:block;font-size:13.5px;line-height:2}
+.foot .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:40px;padding-top:20px;border-top:1px solid rgba(235,233,228,.12);font-size:12px}
+
+/* responsive */
+@media(max-width:1100px){
+ .grid{grid-template-columns:repeat(3,1fr)}
+ .head .r .t{display:none}
+ .band{grid-template-columns:1fr;gap:22px}
+ .sres{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:780px){
+ .strip nav{display:none}.strip{justify-content:center;font-size:10px;letter-spacing:.04em;text-align:center}
+ .head{grid-template-columns:auto 1fr auto;height:64px;backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--paper)}
+ .head .l{position:fixed;inset:0 0 auto;top:0;z-index:-1;flex-direction:column;gap:0;padding:150px 20px 30px;background:var(--paper);transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.2,1);height:100svh}
+ .head .l a{font-size:clamp(34px,10vw,46px);font-weight:600;letter-spacing:-.01em;text-transform:none;padding:8px 0;border-bottom:1px solid var(--line)}
+ .head .l a:after{display:none}
+ .head .l .mo{display:block}
+ .menu .head .l{transform:none}
+ .burger{display:grid;gap:5px;width:28px}.burger i{display:block;height:1.5px;background:var(--ink);transition:transform .3s}
+ .menu .burger i:first-child{transform:translateY(3.25px) rotate(45deg)}.menu .burger i:last-child{transform:translateY(-3.25px) rotate(-45deg)}
+ .logo{justify-self:center;font-size:26px}
+ .head .r .hide-m{display:none}
+ .hero{height:auto;min-height:0;padding-bottom:28px;display:flex;flex-direction:column}
+ .hero .tl{position:relative;left:auto;top:auto;padding:28px 16px 0;font-size:11px}
+ .hero .word{position:relative;top:auto;transform:none;margin-top:16px;font-size:31vw}
+ .hero .man{position:relative;left:auto;transform:none;width:84%;height:auto;aspect-ratio:3/4;margin:-22vw auto 0}
+ .hero .ctas{position:relative;left:auto;bottom:auto;padding:22px 16px 0;justify-content:space-between}
+ .hero .ctas .btn{flex:1}
+ .hero .br{position:relative;right:auto;bottom:auto;text-align:left;padding:22px 16px 0;font-size:11px}
+ .hero .br:after{margin-left:0}
+ .uni{grid-template-columns:96px 1fr;gap:16px}
+ .season{grid-template-columns:1fr;min-height:0}
+ .season .ph{aspect-ratio:4/4.4}
+ .grid{grid-template-columns:1fr 1fr;gap:26px 10px}
+ .card .qa{opacity:1;transform:none;min-height:36px;font-size:10.5px;padding:0 8px}
+ .ctop{grid-template-columns:1fr}.ctop .ph{aspect-ratio:16/10;order:-1}
+ .pdp{grid-template-columns:1fr}
+ .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;gap:4px}
+ .gal .ph,.gal .ph:first-child{flex:0 0 86%;scroll-snap-align:start;aspect-ratio:3/4}
+ .info{position:relative;top:0}
+ .nlb{grid-template-columns:1fr}
+ .foot .g{grid-template-columns:1fr 1fr}.foot .g>div:first-child{grid-column:1/-1}
+ .sres{grid-template-columns:repeat(2,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="strip"><span>Livraison offerte dès 120 € · Retours gratuits 30 jours</span><nav><a href="#accueil">Télécharger l'appli</a><span>|</span><a href="#accueil">Suivre ma commande</a><span>|</span><a href="#accueil">Aide</a></nav></div>
+<header class="head" id="head">
+  <button class="burger" aria-label="Menu"><i></i><i></i></button>
+  <nav class="l"><a href="#homme" data-nav>Homme</a><a href="#femme" data-nav>Femme</a><a href="#enfant" data-nav>Enfant</a><a href="#nouveautes" data-nav>Nouveautés</a><a href="#favoris" data-nav class="mo">Favoris</a></nav>
+  <a href="#accueil" class="logo">ÉLAN</a>
+  <div class="r">
+    <button id="openSearch" aria-label="Rechercher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="t">Recherche</span></button>
+    <a href="#accueil" class="hide-m" aria-label="Compte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="t">Compte</span></a>
+    <a href="#favoris" class="hide-m" aria-label="Favoris"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="t">Favoris (<span id="fn">0</span>)</span></a>
+    <button id="openCart" aria-label="Panier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="t">Panier (<span id="cn">0</span>)</span></button>
+  </div>
+</header>
+
+<main>
+<!-- ACCUEIL -->
+<section class="view" data-view="accueil">
+  <div class="hero">
+    <p class="tl sp">La mode<br>qui avance<br>avec vous.</p>
+    <div class="word" aria-hidden="true"><span>É</span><span>L</span><span>A</span><span>N</span></div>
+    <div class="ph man"><img src="https://images.pexels.com/photos/34609625/pexels-photo-34609625.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Mannequin en long manteau noir" fetchpriority="high"></div>
+    <div class="ctas"><a class="btn" href="#nouveautes">Découvrir</a><a class="lk" href="#femme">Voir la collection</a></div>
+    <p class="br sp">Nouvelle<br>collection<br>Hiver 26</p>
+  </div>
+  <div class="band">
+    <a class="uni" href="#homme"><div class="ph"><img src="https://images.pexels.com/photos/35004921/pexels-photo-35004921.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Homme en manteau d'hiver" loading="lazy"></div><div><h3>HOMME</h3><p>Des essentiels qui élèvent le quotidien.</p><span class="lk">Voir Homme →</span></div></a>
+    <a class="uni" href="#femme"><div class="ph"><img src="https://images.pexels.com/photos/17040863/pexels-photo-17040863.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Femme en trench et lunettes noires" loading="lazy"></div><div><h3>FEMME</h3><p>Un style sans effort, pour chaque jour.</p><span class="lk">Voir Femme →</span></div></a>
+    <a class="uni" href="#enfant"><div class="ph"><img src="https://images.pexels.com/photos/30710025/pexels-photo-30710025.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Enfant en pull" loading="lazy"></div><div><h3>ENFANT</h3><p>Le confort qui a du style.</p><span class="lk">Voir Enfant →</span></div></a>
+  </div>
+  <div class="sec">
+    <div class="sec-h"><h2>Les essentiels</h2><div class="tabs" id="tabs"><button class="on" data-g="all">Tout</button><button data-g="homme">Homme</button><button data-g="femme">Femme</button><button data-g="enfant">Enfant</button></div></div>
+    <div class="grid" id="home"></div>
+  </div>
+  <div class="season">
+    <div class="txt"><span class="sp">Nouvelle saison</span><h2>NEW<br>VIBES</h2><p>Coupes amples, laine bouillie, noir profond et gris d'hiver. La saison où l'on se couvre sans s'effacer.</p><div><a class="btn" href="#nouveautes">Découvrir la saison</a></div></div>
+    <div class="ph"><img src="https://images.pexels.com/photos/987577/pexels-photo-987577.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Mannequin en costume, portrait noir et blanc" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- COLLECTION (homme / femme / enfant / nouveautés / favoris) -->
+<section class="view" data-view="collection">
+  <div class="ctop"><div class="txt"><span class="sp" id="cK">Collection</span><h1 id="cH">HOMME</h1><p id="cP"></p></div><div class="ph"><img id="cI" src="" alt=""></div></div>
+  <div class="sec" style="padding-top:20px">
+    <div class="bar"><span class="n" id="cN">0 articles</span><select id="sort" aria-label="Trier"><option value="new">Nouveautés</option><option value="up">Prix croissant</option><option value="down">Prix décroissant</option></select></div>
+    <div class="grid" id="coll"></div>
+  </div>
+</section>
+
+<!-- FICHE PRODUIT -->
+<section class="view" data-view="produit"><div class="pdp" id="pdp"></div></section>
+
+<div class="nlb"><h2>Rejoignez le cercle ÉLAN</h2><form id="nl"><input type="email" placeholder="Votre adresse e-mail" aria-label="E-mail"><button>S'inscrire</button></form></div>
+</main>
+
+<footer class="foot"><div class="g">
+  <div><span class="logo">ÉLAN</span><p style="margin-top:14px;max-width:30ch">Maison de mode parisienne depuis 2009. Des vêtements pensés pour durer.</p></div>
+  <div><h4>Boutique</h4><a href="#homme">Homme</a><a href="#femme">Femme</a><a href="#enfant">Enfant</a><a href="#nouveautes">Nouveautés</a></div>
+  <div><h4>Aide</h4><a href="#accueil">Livraison</a><a href="#accueil">Retours</a><a href="#accueil">Guide des tailles</a></div>
+  <div><h4>Boutiques</h4><p>12 rue du Bac, Paris 7e</p><p>Lun – Sam · 10 h – 19 h</p></div>
+</div><div class="legal"><span>© 2026 ÉLAN Paris · Site de démonstration</span><span>Photographies : Pexels</span></div></footer>
+
+<div class="veil" id="veil"></div>
+<aside class="drawer" id="cart" aria-label="Panier"><header><h3>Panier</h3><button class="x" data-close aria-label="Fermer">×</button></header><div class="lines" id="lines"></div><footer><div class="tot"><span>Sous-total</span><span id="tot">0 €</span></div><p class="ship" id="ship"></p><button class="btn" id="checkout">Passer commande</button></footer></aside>
+<div class="search" id="search"><div class="row"><svg viewBox="0 0 24 24" width="26" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" placeholder="Rechercher un article…" aria-label="Rechercher"><button class="x" data-close style="font-size:28px" aria-label="Fermer">×</button></div><div class="sugg"><button>Manteau</button><button>Laine</button><button>Noir</button><button>Enfant</button></div><div class="sres" id="sres"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const px=(id,w)=>`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
+const eur=n=>n+' €';
+// id, nom, univers, prix, photo, photo 2, nouveau, matière
+const P=[
+ ['h1','Manteau long Orsay','homme',390,29571692,37272244,1,'Laine bouillie 80 %, doublure viscose'],
+ ['h2','Costume Rive','homme',420,34860506,34860518,0,'Laine froide italienne, coupe droite'],
+ ['h3','Pardessus Opéra','homme',450,19272490,35004921,1,'Laine et cachemire, boutonnage caché'],
+ ['h4','Ensemble Dune','homme',260,6616673,6616673,0,'Coton lourd, superposition ample'],
+ ['h5','Trench Quai','homme',340,16153121,29571692,0,'Gabardine de coton déperlante'],
+ ['f1','Manteau Seine','femme',410,19128142,15835238,1,'Laine double face, ceinture amovible'],
+ ['f2','Trench Lumière','femme',360,17040863,35332621,1,'Coton enduit, épaulettes douces'],
+ ['f3','Veste Atelier','femme',290,20238933,20238935,0,'Crêpe de laine, épaules structurées'],
+ ['f4','Robe Nuit','femme',240,19318273,30733898,0,'Jersey fluide, dos croisé'],
+ ['f5','Tailleur Vendôme','femme',480,15032791,26448305,1,'Laine stretch, pantalon large'],
+ ['e1','Pull Petit Nord','enfant',69,30710025,30710025,1,'Maille de coton bio, col rond'],
+ ['e2','Blouson Récré','enfant',95,6261908,6261908,0,'Nylon matelassé, capuche amovible'],
+ ['e3','Ensemble Hiver','enfant',85,9511985,9511985,0,'Laine mélangée, très chaude'],
+ ['e4','Casquette Mini','enfant',35,18482749,18482749,0,'Coton sergé, réglable'],
+ ['e5','Écharpe Doudou','enfant',39,1619730,1619730,1,'Laine mérinos douce']];
+const U={homme:['Collection','HOMME','Des essentiels qui élèvent le quotidien : manteaux longs, costumes souples et mailles épaisses.',35004921],
+ femme:['Collection','FEMME','Un style sans effort : trenchs, tailleurs et robes, pensés pour traverser les saisons.',19128142],
+ enfant:['Collection','ENFANT','Le confort qui a du style, du 2 au 14 ans. Des matières douces et solides.',6261908],
+ nouveautes:['Hiver 26','NOUVEAU','Les pièces qui viennent d’arriver en boutique.',32832263],
+ favoris:['Votre sélection','FAVORIS','Les articles que vous avez mis de côté.',35579448]};
+
+let F=[],C=[];try{F=JSON.parse(localStorage.getItem('elan-fav'))||[];C=JSON.parse(localStorage.getItem('elan-cart'))||[]}catch(e){}
+const save=()=>{try{localStorage.setItem('elan-fav',JSON.stringify(F));localStorage.setItem('elan-cart',JSON.stringify(C))}catch(e){}};
+const heart='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+const card=p=>`<article class="card" data-g="${p[2]}" data-id="${p[0]}"><div class="ph"><img src="${px(p[4],600)}" alt="${p[1]}" loading="lazy">${p[5]!==p[4]?`<div class="ph alt"><img src="${px(p[5],600)}" alt="" loading="lazy"></div>`:''}${p[6]?'<span class="tag">Nouveau</span>':''}<button class="heart${F.includes(p[0])?' on':''}" data-fav="${p[0]}" aria-label="Ajouter aux favoris">${heart}</button><button class="btn qa" data-add="${p[0]}">Ajout rapide · M</button></div><div class="nm"><b>${p[1]}</b><span>${eur(p[3])}</span></div><div class="sw"><i style="background:#111"></i><i style="background:#8a8781"></i><i style="background:#e7e3dc"></i></div></article>`;
+$('#home').innerHTML=P.filter((p,i)=>i%5<2||p[6]).slice(0,8).map(card).join('');
+$$('#tabs button').forEach(b=>b.addEventListener('click',()=>{$$('#tabs button').forEach(x=>x.classList.toggle('on',x===b));const g=b.dataset.g;$('#home').innerHTML=(g==='all'?P.filter((p,i)=>i%5<2||p[6]).slice(0,8):P.filter(p=>p[2]===g).slice(0,4)).map(card).join('');fix()}));
+
+// routeur
+const views=$$('.view');let curC='homme';
+function show(n){views.forEach(v=>v.classList.toggle('on',v.dataset.view===n))}
+function coll(k){curC=k;const u=U[k];$('#cK').textContent=u[0];$('#cH').textContent=u[1];$('#cP').textContent=u[2];$('#cI').src=px(u[3],1200);$('#cI').alt=u[1];list()}
+function list(){let L=curC==='nouveautes'?P.filter(p=>p[6]):curC==='favoris'?P.filter(p=>F.includes(p[0])):P.filter(p=>p[2]===curC);const s=$('#sort').value;if(s==='up')L=[...L].sort((a,b)=>a[3]-b[3]);if(s==='down')L=[...L].sort((a,b)=>b[3]-a[3]);
+ $('#coll').innerHTML=L.length?L.map(card).join(''):'<p class="empty" style="grid-column:1/-1">Aucun favori pour l’instant. Touchez le cœur d’un article pour le garder ici.</p>';$('#cN').textContent=L.length+' article'+(L.length>1?'s':'');fix()}
+$('#sort').addEventListener('change',list);
+let size='M';
+function pdp(id){const p=P.find(x=>x[0]===id);if(!p)return false;size=p[2]==='enfant'?'8 ans':'M';const sz=p[2]==='enfant'?['4 ans','6 ans','8 ans','10 ans','12 ans']:['XS','S','M','L','XL'];const imgs=[p[4],p[5],U[p[2]][3]];
+ $('#pdp').innerHTML=`<div class="gal">${imgs.map((im,i)=>`<div class="ph"><img src="${px(im,i?700:1200)}" alt="${i?'':p[1]}"></div>`).join('')}</div>
+ <div class="info"><a class="crumb" href="#${p[2]}">${p[2]} / ${p[6]?'Nouveautés':'Essentiels'}</a><h1>${p[1]}</h1><div class="pr">${eur(p[3])}</div><p class="desc">${p[7]}. Une pièce dessinée à Paris et fabriquée au Portugal, pensée pour se porter longtemps.</p>
+ <div class="opt"><div class="lb"><span>Couleur : <b id="colN">Noir</b></span></div><div class="cols"><button class="on" style="background:#111" data-c="Noir" aria-label="Noir"></button><button style="background:#8a8781" data-c="Gris anthracite" aria-label="Gris"></button><button style="background:#e7e3dc" data-c="Écru" aria-label="Écru"></button></div></div>
+ <div class="opt"><div class="lb"><span>Taille</span><a href="#produit-${p[0]}" style="text-decoration:underline;text-transform:none;letter-spacing:0">Guide des tailles</a></div><div class="szs">${sz.map((s,i)=>`<button ${i===4&&p[2]!=='enfant'?'disabled':''} class="${s===size?'on':''}" data-s="${s}">${s}</button>`).join('')}</div></div>
+ <div class="buy"><button class="btn" data-add="${p[0]}" data-pdp>Ajouter au panier</button><button class="heart${F.includes(p[0])?' on':''}" data-fav="${p[0]}" aria-label="Favori">${heart}</button></div><p class="msg" id="msg"></p>
+ <div class="acc"><details open><summary>Composition &amp; entretien</summary><p>${p[7]}. Nettoyage à sec ou lavage délicat à 30 °C.</p></details><details><summary>Livraison &amp; retours</summary><p>Livraison offerte dès 120 €, en 2 à 3 jours ouvrés. Retours gratuits sous 30 jours.</p></details><details><summary>Retrait en boutique</summary><p>Disponible sous 2 h au 12 rue du Bac, Paris 7e.</p></details></div></div>`;
+ $$('#pdp .szs button').forEach(b=>b.onclick=()=>{if(b.disabled)return;size=b.dataset.s;$$('#pdp .szs button').forEach(x=>x.classList.toggle('on',x===b))});
+ $$('#pdp .cols button').forEach(b=>b.onclick=()=>{$('#colN').textContent=b.dataset.c;$$('#pdp .cols button').forEach(x=>x.classList.toggle('on',x===b))});
+ fix();return true}
+function go(){const h=(location.hash||'#accueil').slice(1);document.body.classList.remove('menu');close();
+ if(U[h]){coll(h);show('collection')}else if(h.startsWith('produit-')&&pdp(h.slice(8))){show('produit')}else show('accueil');
+ $$('[data-nav]').forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+h));scrollTo(0,0)}
+addEventListener('hashchange',go);
+addEventListener('scroll',()=>$('#head').classList.toggle('sh',scrollY>10),{passive:true});
+$('.burger').addEventListener('click',()=>document.body.classList.toggle('menu'));
+
+// clics globaux : favoris, ajout, ouverture fiche
+document.addEventListener('click',e=>{
+ const f=e.target.closest('[data-fav]');if(f){e.preventDefault();const id=f.dataset.fav,i=F.indexOf(id);i<0?F.push(id):F.splice(i,1);save();$$(`[data-fav="${id}"]`).forEach(x=>x.classList.toggle('on',i<0));upd();toast(i<0?'Ajouté aux favoris':'Retiré des favoris');if(curC==='favoris'&&$('.view.on').dataset.view==='collection')list();return}
+ const a=e.target.closest('[data-add]');if(a){e.preventDefault();const s=a.hasAttribute('data-pdp')?size:'M';const ex=C.find(c=>c[0]===a.dataset.add&&c[1]===s);ex?ex[2]++:C.push([a.dataset.add,s,1]);save();upd();if(a.hasAttribute('data-pdp')){$('#msg').textContent='✓ Ajouté au panier — taille '+s}else toast('Ajouté au panier — taille '+s);return}
+ const c=e.target.closest('.card');if(c&&!e.target.closest('button')){location.hash='#produit-'+c.dataset.id}
+ if(e.target.closest('[data-close]')||e.target.id==='veil')close()});
+
+// panier
+function upd(){$('#fn').textContent=F.length;const n=C.reduce((s,c)=>s+c[2],0);$('#cn').textContent=n;let t=0;
+ $('#lines').innerHTML=C.length?C.map((c,i)=>{const p=P.find(x=>x[0]===c[0]);t+=p[3]*c[2];return `<div class="line"><div class="ph"><img src="${px(p[4],200)}" alt=""></div><div><b>${p[1]}</b><span>Noir · ${c[1]}</span><div class="q"><button data-q="${i}" data-d="-1" aria-label="Moins">−</button><output>${c[2]}</output><button data-q="${i}" data-d="1" aria-label="Plus">+</button></div></div><b>${eur(p[3]*c[2])}</b></div>`}).join(''):'<p class="empty">Votre panier est vide.</p>';
+ $('#tot').textContent=eur(t);$('#ship').textContent=t>=120?'Livraison offerte':'Plus que '+(120-t)+' € pour la livraison offerte';$('#checkout').style.display=C.length?'':'none'}
+$('#lines').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const c=C[+b.dataset.q];c[2]+=+b.dataset.d;if(c[2]<1)C.splice(+b.dataset.q,1);save();upd()});
+$('#checkout').onclick=()=>{C=[];save();upd();$('#lines').innerHTML='<p class="empty">Merci ! Votre commande est confirmée.<br>Un e-mail vient de vous être envoyé.</p>'};
+$('#openCart').onclick=()=>document.body.classList.add('d-cart');
+function close(){document.body.classList.remove('d-cart','d-search')}
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+// recherche
+$('#openSearch').onclick=()=>{document.body.classList.add('d-search');setTimeout(()=>$('#q').focus(),300);srch()};
+function srch(){const q=$('#q').value.trim().toLowerCase();const L=(q?P.filter(p=>(p[1]+' '+p[2]+' '+p[7]).toLowerCase().includes(q)):P.filter(p=>p[6])).slice(0,6);$('#sres').innerHTML=L.length?L.map(p=>`<a href="#produit-${p[0]}"><div class="ph"><img src="${px(p[4],300)}" alt=""></div>${p[1]}<br><span style="color:var(--mute)">${eur(p[3])}</span></a>`).join(''):'<p style="grid-column:1/-1;color:var(--mute)">Aucun résultat pour « '+q+' ».</p>';fix()}
+$('#q').addEventListener('input',srch);$$('.sugg button').forEach(b=>b.onclick=()=>{$('#q').value=b.textContent;srch()});
+// newsletter, toast
+$('#nl').addEventListener('submit',e=>{e.preventDefault();const i=$('#nl input');if(!/\S+@\S+\.\S+/.test(i.value)){i.focus();return}i.value='';i.placeholder='Merci, bienvenue dans le cercle.';toast('Inscription confirmée')});
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1800)}
+// si une photo ne se charge pas, on la remplace par une autre photo du catalogue
+const POOL=[...new Set(P.flatMap(p=>[p[4],p[5]]))],BAD=new Set();
+function fix(){$$('img').forEach(i=>{if(i.dataset.f)return;i.dataset.f=1;i.addEventListener('error',()=>{const m=i.src.match(/photos\/(\d+)\/.*?w=(\d+)/);if(m)BAD.add(+m[1]);const t=+(i.dataset.t||0);const ok=POOL.filter(id=>!BAD.has(id));if(!m||t>4||!ok.length){i.parentElement.classList.add('x');return}i.dataset.t=t+1;i.src=px(ok[(t*7+(i.alt||'').length)%ok.length],+m[2])});if(i.complete&&i.src&&!i.naturalWidth)i.dispatchEvent(new Event('error'))})}
+upd();fix();go();
+})();
+</script>
+</body>
+</html>
