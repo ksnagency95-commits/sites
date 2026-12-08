@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Houle — École de surf · Hossegor</title>
+<meta name="description" content="Houle, école de surf à Hossegor : cours tous niveaux, stages, location. Les conditions du spot en direct et la réservation en ligne.">
+<meta property="og:title" content="Houle — École de surf · Hossegor">
+<meta property="og:image" content="https://images.pexels.com/photos/4591899/pexels-photo-4591899.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop">
+<meta name="theme-color" content="#f6e7c8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23ee6a2f'/%3E%3Cpath d='M6 40q8-10 16 0t16 0 16 0 10-2v26H6z' fill='%23137a7f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* HOULE — tableau de bord du spot : tout est en tuiles arrondies, façon appli météo rétro 70s. Pas de barre de navigation : un gros bouton MENU ouvre un menu plein écran en bandes de couleur. */
+:root{--sand:#f6e7c8;--sand2:#efd9ad;--teal:#137a7f;--teal2:#0d5a5e;--sun:#ee6a2f;--gold:#f5b335;--rose:#e9a2a0;--ink:#2a1d14;--r:28px}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--sand);color:var(--ink);font:500 16px/1.55 Outfit,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;background:radial-gradient(circle at 20% 10%,rgba(245,179,53,.35),transparent 40%),radial-gradient(circle at 90% 80%,rgba(19,122,127,.18),transparent 45%)}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3{font-family:Shrikhand,Georgia,serif;font-weight:400;line-height:1.02;margin:0}
+p{margin:0}
+.ph{position:relative;overflow:hidden;background:var(--sand2)}
+.ph img{color:transparent;width:100%;height:100%;object-fit:cover}
+.ph.x img{opacity:0}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(42,29,20,.08)}
+.chip i{width:8px;height:8px;border-radius:50%;background:#3ccf6e;box-shadow:0 0 0 0 rgba(60,207,110,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(60,207,110,0)}100%{box-shadow:0 0 0 0 rgba(60,207,110,0)}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:99px;font-weight:800;font-size:15px;letter-spacing:.02em;white-space:nowrap;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.o{background:var(--sun);color:#fff}.btn.t{background:var(--teal);color:#fff}.btn.s{background:var(--sand);color:var(--ink)}
+
+/* status bar */
+.status{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px clamp(14px,2.4vw,28px);background:rgba(246,231,200,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.logo{display:flex;align-items:center;gap:10px;font-family:Shrikhand,serif;font-size:30px;line-height:1;color:var(--sun)}
+.logo svg{width:40px;height:40px;flex:none}
+.status .mid{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600}
+.status .mid .clock{font-variant-numeric:tabular-nums}
+.mbtn{display:flex;align-items:center;gap:10px;height:52px;padding:0 10px 0 20px;border-radius:99px;background:var(--ink);color:var(--sand);font-weight:800;letter-spacing:.12em;font-size:13px}
+.mbtn b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--ink);font-size:18px;transition:transform .4s}
+.open .mbtn b{transform:rotate(135deg)}
+
+/* full-screen menu */
+.fs{position:fixed;inset:0;z-index:45;display:grid;grid-template-rows:repeat(5,1fr);padding-top:80px;clip-path:circle(0 at calc(100% - 60px) 40px);transition:clip-path .7s cubic-bezier(.7,0,.2,1);background:var(--ink)}
+.open .fs{clip-path:circle(150% at calc(100% - 60px) 40px)}
+.fs a{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 clamp(20px,5vw,70px);font-family:Shrikhand,serif;font-size:clamp(40px,7vw,96px);line-height:1;transition:padding .3s}
+.fs a:hover{padding-left:clamp(34px,7vw,100px)}
+.fs a small{font-family:Outfit,sans-serif;font-size:clamp(12px,1.2vw,15px);font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-align:right}
+.fs a:nth-child(1){background:var(--sun);color:#fff}.fs a:nth-child(2){background:var(--gold)}.fs a:nth-child(3){background:var(--rose)}.fs a:nth-child(4){background:var(--teal);color:#fff}.fs a:nth-child(5){background:var(--sand)}
+.open .status{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+.open .status .mid{visibility:hidden}
+
+main{position:relative;z-index:1;padding:6px clamp(14px,2.4vw,28px) 40px}
+.view{display:none}.view.on{display:block}
+.view.on .tile{animation:pop .6s cubic-bezier(.3,1.4,.5,1) both}
+.view.on .tile:nth-child(2){animation-delay:.05s}.view.on .tile:nth-child(3){animation-delay:.1s}.view.on .tile:nth-child(4){animation-delay:.15s}.view.on .tile:nth-child(5){animation-delay:.2s}.view.on .tile:nth-child(6){animation-delay:.25s}.view.on .tile:nth-child(7){animation-delay:.3s}.view.on .tile:nth-child(8){animation-delay:.35s}.view.on .tile:nth-child(n+9){animation-delay:.4s}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(14px)}}
+
+/* bento grid */
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.tile{position:relative;border-radius:var(--r);background:#fff8ea;border:3px solid var(--ink);padding:22px;overflow:hidden}
+.tile .lbl{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.big{font-family:Shrikhand,serif;font-size:clamp(46px,4.6vw,72px);line-height:1;margin-top:10px}
+.big small{font-family:Outfit,sans-serif;font-size:18px;font-weight:700;margin-left:4px}
+.sub{font-size:14px;font-weight:600;opacity:.75}
+.c-hero{grid-column:span 8;grid-row:span 2;padding:0;min-height:520px;color:#fff;border-color:var(--ink)}
+.c-hero .ph{position:absolute;inset:0}
+.c-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,29,20,.1),rgba(42,29,20,0) 40%,rgba(42,29,20,.7))}
+.c-hero .in{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:clamp(22px,3vw,40px)}
+.c-hero h1{font-size:clamp(54px,7vw,116px);text-shadow:4px 4px 0 var(--sun)}
+.c-hero p{font-size:clamp(16px,1.3vw,19px);max-width:44ch;margin-top:14px;font-weight:500}
+.c-hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.c-hero .chip{position:absolute;left:22px;top:22px;z-index:2;background:rgba(255,248,234,.92);color:var(--ink)}
+.c-wave{grid-column:span 4;background:var(--teal);color:#fff;padding-bottom:74px}
+.c-wave svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:60px}
+.c-wave .w1{animation:sw 6s linear infinite}.c-wave .w2{animation:sw 9s linear infinite reverse;opacity:.5}
+@keyframes sw{to{transform:translateX(-200px)}}
+.c-wave .sub{opacity:.85}
+.c-wind{grid-column:span 2;background:var(--gold)}
+.c-wind .rose{width:74px;height:74px;margin:10px auto 0;position:relative;border-radius:50%;border:3px solid var(--ink);background:#fff8ea}
+.c-wind .rose:before{content:"N";position:absolute;top:-2px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:800}
+.c-wind .arr{position:absolute;inset:0;transition:transform 1.2s cubic-bezier(.3,1.4,.5,1)}
+.c-wind .arr:before{content:"";position:absolute;left:50%;top:12px;width:0;height:0;border:8px solid transparent;border-bottom:26px solid var(--sun);transform:translateX(-50%)}
+.c-wind .v{text-align:center;font-family:Shrikhand,serif;font-size:28px;margin-top:8px;line-height:1}
+.c-wind .v small{font-family:Outfit;font-size:13px;font-weight:700}
+.c-temp{grid-column:span 2;background:var(--rose)}
+.c-temp .big{font-size:clamp(40px,3.4vw,54px)}
+.c-tide{grid-column:span 4}
+.c-tide svg{width:100%;height:96px;margin-top:8px;overflow:visible}
+.c-tide .now{font-size:13px;font-weight:700;display:flex;justify-content:space-between;margin-top:6px}
+.c-verdict{grid-column:span 4;background:var(--sun);color:#fff}
+.c-verdict h3{font-size:clamp(30px,2.8vw,42px);margin-top:10px}
+.c-verdict p{margin-top:8px;font-weight:500}
+.c-next{grid-column:span 4;background:var(--ink);color:var(--sand)}
+.c-next ul{list-style:none;padding:0;margin:12px 0 0}
+.c-next li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed rgba(246,231,200,.25);font-size:15px}
+.c-next li b{font-family:Shrikhand,serif;font-weight:400;font-size:22px;color:var(--gold)}
+.c-next li span.left{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--teal);color:#fff;white-space:nowrap}
+.c-next li span.full{background:var(--sun)}
+.c-cam{grid-column:span 4;padding:0;min-height:230px}
+.c-cam .ph{position:absolute;inset:0}
+.c-cam .chip{position:absolute;left:16px;top:16px;z-index:2;background:rgba(42,29,20,.75);color:#fff}
+.c-cam .rec{position:absolute;right:16px;bottom:14px;z-index:2;color:#fff;font-weight:700;font-size:13px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.c-quote{grid-column:span 4;background:var(--teal2);color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.c-quote q{font-family:Shrikhand,serif;font-size:clamp(22px,1.9vw,28px);line-height:1.15;quotes:none}
+.c-quote span{font-size:13px;font-weight:700;letter-spacing:.08em}
+.c-stats{grid-column:span 4;background:var(--gold);display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.c-stats div b{display:block;font-family:Shrikhand,serif;font-weight:400;font-size:40px;line-height:1}
+.c-stats div span{font-size:13px;font-weight:700}
+
+/* page heads */
+.head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;padding:clamp(20px,3vw,40px) 4px 10px}
+.head h1{font-size:clamp(52px,7vw,112px);color:var(--sun);text-shadow:4px 4px 0 var(--ink)}
+.head p{max-width:46ch;font-size:17px}
+/* courses */
+.course{grid-column:span 4;display:flex;flex-direction:column;gap:12px}
+.course .ph{aspect-ratio:4/3;border-radius:18px;border:3px solid var(--ink)}
+.course h3{font-size:32px}
+.course .lvl{display:flex;gap:4px}.course .lvl i{width:22px;height:8px;border-radius:9px;background:rgba(42,29,20,.15)}.course .lvl i.f{background:var(--sun)}
+.course ul{margin:0;padding-left:18px;font-size:15px}
+.course .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px;border-top:2px dashed rgba(42,29,20,.2)}
+.course .foot b{font-family:Shrikhand,serif;font-weight:400;font-size:30px}
+.course .foot b small{font-family:Outfit;font-size:13px;font-weight:700}
+.course .btn{min-height:46px;padding:0 18px;font-size:14px}
+.c1{background:#fff8ea}.c2{background:#d7ecea}.c3{background:#fbe0d3}
+/* stages */
+.stage{grid-column:span 6;display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center}
+.stage .ph{aspect-ratio:1;border-radius:50%;border:3px solid var(--ink)}
+.stage h3{font-size:30px}
+.stage .dates{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.stage .dates span{font-size:13px;font-weight:700;padding:5px 10px;border-radius:99px;border:2px solid var(--ink)}
+.stage .p{font-family:Shrikhand,serif;font-size:28px;margin-top:10px}
+/* team */
+.mate{grid-column:span 3;text-align:center}
+.mate .ph{width:min(180px,80%);aspect-ratio:1;margin:0 auto;border-radius:50%;border:3px solid var(--ink)}
+.mate h3{font-size:28px;margin-top:14px}
+.mate .sub{margin-top:4px}
+.mate .tag{display:inline-block;margin-top:10px;font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px;background:var(--gold)}
+.faq{grid-column:1/-1}
+.faq details{border-top:2px dashed rgba(42,29,20,.25);padding:14px 0}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-weight:800;font-size:17px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font-family:Shrikhand,serif;font-size:24px;line-height:1;color:var(--sun);transition:transform .3s}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq details p{margin-top:10px;max-width:70ch}
+/* booking */
+.bk{grid-column:span 8}
+.bk h3{font-size:26px;margin:4px 0 12px}
+.bk .row{margin-bottom:22px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{padding:12px 18px;border-radius:18px;border:3px solid var(--ink);background:#fff8ea;font-weight:700;text-align:left;transition:background .2s,transform .15s}
+.opt small{display:block;font-weight:500;font-size:13px;opacity:.75}
+.opt.on{background:var(--teal);color:#fff;transform:translateY(-3px);box-shadow:0 3px 0 var(--ink)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.day{border:3px solid var(--ink);border-radius:16px;padding:8px 4px;text-align:center;background:#fff8ea;font-weight:700;line-height:1.15}
+.day small{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+.day b{display:block;font-family:Shrikhand,serif;font-weight:400;font-size:24px}
+.day i{display:block;font-style:normal;font-size:11px;margin-top:2px}
+.day.on{background:var(--sun);color:#fff}
+.day[disabled]{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.qty{display:inline-flex;align-items:center;border:3px solid var(--ink);border-radius:99px;background:#fff8ea}
+.qty button{width:48px;height:48px;font-size:22px;font-weight:800}
+.qty output{min-width:40px;text-align:center;font-family:Shrikhand,serif;font-size:24px}
+.bk input{font:inherit;width:100%;padding:14px 18px;border-radius:18px;border:3px solid var(--ink);background:#fff8ea}
+.bk .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ticket{grid-column:span 4;align-self:start;position:sticky;top:96px;background:var(--gold)}
+.ticket:before,.ticket:after{content:"";position:absolute;top:58%;width:28px;height:28px;border-radius:50%;background:var(--sand);border:3px solid var(--ink)}
+.ticket:before{left:-17px}.ticket:after{right:-17px}
+.ticket h3{font-size:30px;margin-top:8px}
+.ticket dl{margin:16px 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:15px}
+.ticket dt{font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding-top:2px}
+.ticket dd{margin:0;text-align:right;font-weight:600}
+.ticket .tot{margin-top:24px;padding-top:18px;border-top:3px dashed var(--ink);display:flex;justify-content:space-between;align-items:end}
+.ticket .tot b{font-family:Shrikhand,serif;font-weight:400;font-size:50px;line-height:1}
+.ticket .btn{width:100%;margin-top:18px}
+.ticket .ok{display:none;margin-top:14px;padding:12px 14px;border-radius:16px;background:var(--teal);color:#fff;font-weight:700}
+.ticket .ok.on{display:block}
+
+footer{position:relative;z-index:1;margin:0 clamp(14px,2.4vw,28px) calc(16px + env(safe-area-inset-bottom));border-radius:var(--r);background:var(--teal);color:var(--sand);padding:30px clamp(20px,3vw,40px);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;overflow:hidden}
+footer .logo{color:var(--gold)}
+footer p{font-size:14px}
+
+/* responsive */
+@media(max-width:1100px){
+ .c-hero{grid-column:span 12;grid-row:auto;min-height:480px}
+ .c-wave,.c-tide,.c-verdict,.c-next,.c-cam,.c-quote,.c-stats{grid-column:span 6}
+ .c-wind,.c-temp{grid-column:span 3}
+ .course{grid-column:span 6}.stage{grid-column:span 12}.mate{grid-column:span 6}
+ .bk,.ticket{grid-column:span 12}.ticket{position:relative;top:0}
+}
+@media(max-width:700px){
+ .grid{gap:10px}
+ .tile{padding:18px;border-radius:22px}
+ .status .mid{display:none}
+ .logo{font-size:26px}.logo svg{width:34px;height:34px}
+ .mbtn{height:46px;padding:0 8px 0 16px}.mbtn b{width:30px;height:30px}
+ .c-hero{min-height:560px}
+ .c-hero h1{font-size:clamp(52px,16vw,72px)}
+ .c-hero .ctas .btn{flex:1 1 100%}
+ .c-wave,.c-tide,.c-verdict,.c-next,.c-cam,.c-quote,.c-stats,.course,.stage,.mate{grid-column:span 12}
+ .c-wind,.c-temp{grid-column:span 6}
+ .stage{grid-template-columns:110px 1fr;gap:14px}
+ .mate{grid-column:span 6}.mate h3{font-size:22px}
+ .head h1{font-size:clamp(48px,15vw,70px)}
+ .days{grid-template-columns:repeat(4,1fr)}
+ .bk .two{grid-template-columns:1fr}
+ .fs a{flex-direction:column;align-items:flex-start;justify-content:center;gap:6px}
+ .fs a small{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="status">
+  <a href="#spot" class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#ee6a2f" stroke="#2a1d14" stroke-width="4"/><path d="M4 38q7-9 14 0t14 0 14 0 14 0v4A30 30 0 0 1 4 42z" fill="#137a7f" stroke="#2a1d14" stroke-width="4" stroke-linejoin="round"/></svg>Houle</a>
+  <div class="mid"><span class="chip"><i></i>Hossegor · La Centrale</span><span class="clock" id="clock">--:--</span></div>
+  <button class="mbtn" id="mbtn" aria-label="Ouvrir le menu" aria-expanded="false">MENU <b>+</b></button>
+</div>
+<nav class="fs" aria-label="Menu principal">
+  <a href="#spot">Le spot <small>Conditions<br>en direct</small></a>
+  <a href="#cours">Cours <small>Tous niveaux<br>dès 6 ans</small></a>
+  <a href="#stages">Stages <small>Semaines<br>surf &amp; camp</small></a>
+  <a href="#equipe">L'équipe <small>Moniteurs<br>&amp; FAQ</small></a>
+  <a href="#reserver">Réserver <small>En ligne<br>en 1 minute</small></a>
+</nav>
+
+<main>
+<!-- SPOT -->
+<section class="view" data-view="spot"><div class="grid">
+  <div class="tile c-hero"><div class="ph"><img src="https://images.pexels.com/photos/4591899/pexels-photo-4591899.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Surfeur sur une vague" fetchpriority="high"></div><span class="chip"><i></i>École ouverte · 7j/7</span>
+    <div class="in"><h1>Prends<br>la vague.</h1><p>École de surf à Hossegor depuis 1979. Cours tous niveaux, stages d'une semaine et location de planches, sur la plage centrale.</p><div class="ctas"><a class="btn o" href="#reserver">Réserver un cours</a><a class="btn s" href="#cours">Voir les cours</a></div></div></div>
+  <div class="tile c-wave"><div class="lbl">Houle<span id="wDir">OSO</span></div><div class="big" id="wH">1,4<small>m</small></div><p class="sub" id="wP">Période 11 s · bien rangée</p>
+    <svg viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><g class="w2"><path d="M0 30 Q25 10 50 30 T100 30 T150 30 T200 30 T250 30 T300 30 T350 30 T400 30 T450 30 T500 30 T550 30 T600 30 T650 30 T700 30 T750 30 T800 30 V60 H0Z" fill="#fff"/></g><g class="w1"><path d="M0 40 Q25 22 50 40 T100 40 T150 40 T200 40 T250 40 T300 40 T350 40 T400 40 T450 40 T500 40 T550 40 T600 40 T650 40 T700 40 T750 40 T800 40 V60 H0Z" fill="#0d5a5e"/></g></svg></div>
+  <div class="tile c-wind"><div class="lbl">Vent</div><div class="rose"><div class="arr" id="wArr"></div></div><div class="v" id="wV">12<small> km/h</small></div><p class="sub" style="text-align:center" id="wVd">Offshore</p></div>
+  <div class="tile c-temp"><div class="lbl">Eau</div><div class="big" id="tW">17°</div><p class="sub">Combi 3/2 mm</p><div class="lbl" style="margin-top:14px">Air</div><div class="big" id="tA" style="font-size:34px">21°</div></div>
+  <div class="tile c-tide"><div class="lbl">Marée<span id="tideState">Montante</span></div>
+    <svg viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true"><path id="tideP" fill="none" stroke="#137a7f" stroke-width="5" stroke-linecap="round"/><circle id="tideDot" r="9" fill="#ee6a2f" stroke="#2a1d14" stroke-width="3"/></svg>
+    <div class="now"><span id="tLow">BM 09:12</span><span id="tHigh">PM 15:26</span></div></div>
+  <div class="tile c-verdict"><div class="lbl">Le verdict du jour<span>⭐️⭐️⭐️⭐️</span></div><h3 id="verd">Parfait pour débuter</h3><p id="verdP">Petites vagues propres à marée montante. Créneaux de 10 h et 14 h recommandés.</p></div>
+  <div class="tile c-next"><div class="lbl">Prochains cours</div><ul id="nextL"></ul></div>
+  <div class="tile c-cam"><div class="ph"><img src="https://images.pexels.com/photos/15875334/pexels-photo-15875334.jpeg?auto=compress&cs=tinysrgb&w=900" alt="La plage d'Hossegor vue du poste de secours" loading="lazy"></div><span class="chip"><i></i>Webcam</span><span class="rec" id="camT">La Centrale</span></div>
+  <div class="tile c-quote"><q>« Debout dès le deuxième cours, et une semaine plus tard on voulait plus repartir. »</q><span>Inès &amp; Tom — stage ado, août 2026</span></div>
+  <div class="tile c-stats"><div><b data-n="47">47</b><span>saisons</span></div><div><b data-n="12">12</b><span>moniteurs diplômés</span></div><div><b data-n="9800">9800</b><span>élèves l'an dernier</span></div><div><b data-n="98">98</b><span>% debout au 1er stage</span></div></div>
+</div></section>
+
+<!-- COURS -->
+<section class="view" data-view="cours"><div class="grid">
+  <div class="head"><h1>Les cours</h1><p>Planches, combinaisons et assurance inclus. Groupes de 6 élèves maximum par moniteur, sur la plage centrale d'Hossegor.</p></div>
+  <article class="tile course c1"><div class="ph"><img src="https://images.pexels.com/photos/6299947/pexels-photo-6299947.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Cours de surf sur le sable" loading="lazy"></div><div class="lbl">Débutant<span class="lvl"><i class="f"></i><i></i><i></i></span></div><h3>Première vague</h3><ul><li>Sécurité, lecture de l'océan</li><li>Le take-off sur le sable</li><li>Mousses, puis premières vagues</li></ul><div class="foot"><b>45 €<small> /1h30</small></b><a class="btn o" href="#reserver" data-pick="debutant">Réserver</a></div></article>
+  <article class="tile course c2"><div class="ph"><img src="https://images.pexels.com/photos/8799442/pexels-photo-8799442.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Surfeuse sur une vague verte" loading="lazy"></div><div class="lbl">Intermédiaire<span class="lvl"><i class="f"></i><i class="f"></i><i></i></span></div><h3>Sortir au line-up</h3><ul><li>Le canard et le passage de barre</li><li>Prendre des vagues vertes</li><li>Trajectoire et priorités</li></ul><div class="foot"><b>50 €<small> /1h30</small></b><a class="btn o" href="#reserver" data-pick="inter">Réserver</a></div></article>
+  <article class="tile course c3"><div class="ph"><img src="https://images.pexels.com/photos/19756565/pexels-photo-19756565.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Surfeur en virage" loading="lazy"></div><div class="lbl">Confirmé<span class="lvl"><i class="f"></i><i class="f"></i><i class="f"></i></span></div><h3>Coaching vidéo</h3><ul><li>Session filmée depuis la plage</li><li>Débrief image par image</li><li>Bottom turn, cut-back, tube</li></ul><div class="foot"><b>70 €<small> /2h</small></b><a class="btn o" href="#reserver" data-pick="confirme">Réserver</a></div></article>
+  <div class="tile c-quote" style="grid-column:span 6;background:var(--sun)"><q>Kids Club : de 6 à 12 ans, des cours d'1 h en petit groupe, dans les mousses et toujours dans l'eau avec le moniteur.</q><span>À partir de 35 € la séance</span></div>
+  <div class="tile" style="grid-column:span 6;background:var(--teal);color:#fff"><div class="lbl">Location</div><div class="big">15 €<small>/ demi-journée</small></div><p class="sub" style="opacity:.85">Planche en mousse ou résine + combinaison. 25 € la journée, 90 € la semaine.</p></div>
+</div></section>
+
+<!-- STAGES -->
+<section class="view" data-view="stages"><div class="grid">
+  <div class="head"><h1>Les stages</h1><p>Cinq jours d'affilée, c'est la meilleure façon de progresser. Une séance de 2 h par jour, à l'heure où les conditions sont les meilleures.</p></div>
+  <article class="tile stage" style="background:#fff8ea"><div class="ph"><img src="https://images.pexels.com/photos/6299971/pexels-photo-6299971.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Groupe de surf" loading="lazy"></div><div><div class="lbl">5 jours · tous niveaux</div><h3>Stage adulte</h3><p class="sub">Débutants le matin, progression l'après-midi.</p><div class="dates"><span>Avr. → Juin</span><span>Juil. → Août</span><span>Sept. → Oct.</span></div><div class="p">220 €</div></div></article>
+  <article class="tile stage" style="background:#d7ecea"><div class="ph"><img src="https://images.pexels.com/photos/13265588/pexels-photo-13265588.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Ados avec leurs planches" loading="lazy"></div><div><div class="lbl">5 jours · 12 à 17 ans</div><h3>Stage ado</h3><p class="sub">Surf, sauvetage côtier et soirée vidéo le vendredi.</p><div class="dates"><span>Vacances de printemps</span><span>Été</span><span>Toussaint</span></div><div class="p">195 €</div></div></article>
+  <article class="tile stage" style="background:#fbe0d3"><div class="ph"><img src="https://images.pexels.com/photos/7938858/pexels-photo-7938858.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Planches de surf alignées" loading="lazy"></div><div><div class="lbl">7 nuits · tout compris</div><h3>Surf camp</h3><p class="sub">Hébergement en lodge à 300 m de la plage, repas, yoga.</p><div class="dates"><span>Mai</span><span>Juin</span><span>Septembre</span></div><div class="p">690 €</div></div></article>
+  <article class="tile stage" style="background:var(--gold)"><div class="ph"><img src="https://images.pexels.com/photos/33384835/pexels-photo-33384835.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Plage au coucher du soleil" loading="lazy"></div><div><div class="lbl">2 jours · week-end</div><h3>Week-end découverte</h3><p class="sub">Deux séances, une location libre et un apéro coucher de soleil.</p><div class="dates"><span>Toute l'année</span></div><div class="p">95 €</div></div></article>
+</div></section>
+
+<!-- EQUIPE -->
+<section class="view" data-view="equipe"><div class="grid">
+  <div class="head"><h1>L'équipe</h1><p>Tous nos moniteurs ont le Brevet d'État et le diplôme de sauveteur. Et surtout, ils surfent ici depuis toujours.</p></div>
+  <div class="tile mate" style="background:#fff8ea"><div class="ph"><img src="https://images.pexels.com/photos/36428077/pexels-photo-36428077.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Portrait de moniteur" loading="lazy"></div><h3>Jo Larrouy</h3><p class="sub">Fondateur · depuis 1979</p><span class="tag">Longboard</span></div>
+  <div class="tile mate" style="background:#d7ecea"><div class="ph"><img src="https://images.pexels.com/photos/6299933/pexels-photo-6299933.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Portrait de monitrice" loading="lazy"></div><h3>Maïa Dufau</h3><p class="sub">Responsable pédagogique</p><span class="tag">Kids Club</span></div>
+  <div class="tile mate" style="background:#fbe0d3"><div class="ph"><img src="https://images.pexels.com/photos/40863954/pexels-photo-40863954.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Portrait de moniteur" loading="lazy"></div><h3>Nico Etchart</h3><p class="sub">Coach confirmés</p><span class="tag">Vidéo</span></div>
+  <div class="tile mate" style="background:var(--gold)"><div class="ph"><img src="https://images.pexels.com/photos/5007332/pexels-photo-5007332.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Portrait de monitrice" loading="lazy"></div><h3>Léa Bordes</h3><p class="sub">Monitrice · surf camp</p><span class="tag">Yoga</span></div>
+  <div class="tile faq"><div class="lbl" style="margin-bottom:8px">Questions fréquentes</div>
+    <details><summary>Faut-il savoir nager ?</summary><p>Oui, il faut savoir nager 25 mètres et s'immerger. Nous restons toujours dans des zones où vous avez pied pour les cours débutants.</p></details>
+    <details><summary>Que dois-je apporter ?</summary><p>Un maillot, une serviette et de la crème solaire. Planche et combinaison sont fournies.</p></details>
+    <details><summary>Et s'il n'y a pas de vagues ?</summary><p>Si les conditions ne permettent pas le cours, on vous propose un autre créneau ou un remboursement intégral.</p></details>
+    <details><summary>À partir de quel âge ?</summary><p>Le Kids Club accueille les enfants dès 6 ans. Les cours collectifs sont ouverts dès 12 ans.</p></details>
+    <details><summary>Où vous trouver ?</summary><p>Sur la plage centrale d'Hossegor, sous le poste de secours, avenue de la Plage. Parking gratuit à 200 m.</p></details>
+  </div>
+</div></section>
+
+<!-- RESERVER -->
+<section class="view" data-view="reserver"><div class="grid">
+  <div class="head"><h1>Réserver</h1><p>Choisissez votre niveau, la formule et le jour. Paiement sur place, annulation gratuite jusqu'à 24 h avant.</p></div>
+  <form class="tile bk" id="bk" novalidate>
+    <div class="row"><div class="lbl">1 · Votre niveau</div><div class="opts" id="oL"><button type="button" class="opt on" data-v="debutant">Débutant<small>Jamais ou presque</small></button><button type="button" class="opt" data-v="inter">Intermédiaire<small>Je me lève</small></button><button type="button" class="opt" data-v="confirme">Confirmé<small>Je prends des vertes</small></button><button type="button" class="opt" data-v="kids">Kids Club<small>6 à 12 ans</small></button></div></div>
+    <div class="row"><div class="lbl">2 · La formule</div><div class="opts" id="oF"><button type="button" class="opt on" data-v="1">1 cours<small>À l'essai</small></button><button type="button" class="opt" data-v="3">3 cours<small>−10 %</small></button><button type="button" class="opt" data-v="5">Stage 5 jours<small>−20 %</small></button></div></div>
+    <div class="row"><div class="lbl">3 · Le jour</div><div class="days" id="days"></div></div>
+    <div class="row"><div class="lbl">4 · Le créneau</div><div class="opts" id="oS"><button type="button" class="opt" data-v="10:00">10:00</button><button type="button" class="opt on" data-v="14:00">14:00</button><button type="button" class="opt" data-v="17:00">17:00</button></div></div>
+    <div class="row"><div class="lbl">5 · Nombre de surfeurs</div><div class="qty"><button type="button" id="qm" aria-label="Moins">−</button><output id="qn">1</output><button type="button" id="qp" aria-label="Plus">+</button></div></div>
+    <div class="row" style="margin-bottom:0"><div class="lbl">6 · Vos coordonnées</div><div class="two" style="margin-top:10px"><input id="bn" placeholder="Prénom et nom" autocomplete="name"><input id="bp" type="tel" placeholder="Téléphone" autocomplete="tel"></div></div>
+  </form>
+  <aside class="tile ticket"><div class="lbl">Votre ticket<span>🏄</span></div><h3 id="tkT">Première vague</h3>
+    <dl><dt>Niveau</dt><dd id="tkL">Débutant</dd><dt>Formule</dt><dd id="tkF">1 cours</dd><dt>Jour</dt><dd id="tkD">—</dd><dt>Créneau</dt><dd id="tkS">14:00</dd><dt>Surfeurs</dt><dd id="tkN">1</dd></dl>
+    <div class="tot"><span class="lbl">Total</span><b id="tkP">45 €</b></div>
+    <button class="btn t" id="tkGo" type="button">Confirmer la réservation</button>
+    <p class="ok" id="tkOk">C'est réservé ! Rendez-vous sous le poste de secours, 15 min avant. 🤙</p>
+  </aside>
+</div></section>
+</main>
+
+<footer><a href="#spot" class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#f5b335" stroke="#2a1d14" stroke-width="4"/><path d="M4 38q7-9 14 0t14 0 14 0 14 0v4A30 30 0 0 1 4 42z" fill="#ee6a2f" stroke="#2a1d14" stroke-width="4" stroke-linejoin="round"/></svg>Houle</a><p>Plage centrale, 40150 Hossegor · 05 58 43 17 79 · Ouvert d'avril à novembre</p><p style="opacity:.7">© 2026 Houle Surf School · Photos Pexels</p></footer>
+
+<script>
+(function(){
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const views=$$('.view');
+// menu
+const mb=$('#mbtn');
+function menu(o){document.body.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.firstChild.textContent=o?'FERMER ':'MENU '}
+mb.addEventListener('click',()=>menu(!document.body.classList.contains('open')));
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+// router
+function go(){const h=(location.hash||'#spot').slice(1);const v=views.find(x=>x.dataset.view===h)||views[0];views.forEach(x=>x.classList.toggle('on',x===v));menu(false);scrollTo(0,0);count()}
+addEventListener('hashchange',go);
+// clock
+const pad=n=>String(n).padStart(2,'0');
+function tick(){const d=new Date();$('#clock').textContent=pad(d.getHours())+':'+pad(d.getMinutes());$('#camT').textContent='La Centrale · '+pad(d.getHours())+':'+pad(d.getMinutes())}
+tick();setInterval(tick,20000);
+// simulated conditions, stable for the day
+const now=new Date(),seed=now.getFullYear()*400+now.getMonth()*31+now.getDate();
+const rnd=(i)=>{const x=Math.sin(seed*9.7+i*78.2)*43758.5;return x-Math.floor(x)};
+const H=+(0.7+rnd(1)*1.8).toFixed(1),P=Math.round(8+rnd(2)*7),W=Math.round(5+rnd(3)*25),WD=Math.round(rnd(4)*360),TW=Math.round(14+rnd(5)*8),TA=Math.round(14+rnd(6)*14);
+const dirs=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSO','SO','OSO','O','ONO','NO','NNO'];
+$('#wH').innerHTML=String(H).replace('.',',')+'<small>m</small>';$('#wDir').textContent=dirs[Math.round((240+rnd(7)*40)/22.5)%16];
+$('#wP').textContent='Période '+P+' s · '+(P>11?'bien rangée':'un peu courte');
+$('#wV').innerHTML=W+'<small> km/h</small>';const off=WD>30&&WD<150;$('#wVd').textContent=off?'Offshore · '+dirs[Math.round(WD/22.5)%16]:'Onshore · '+dirs[Math.round(WD/22.5)%16];
+setTimeout(()=>$('#wArr').style.transform='rotate('+(WD+180)+'deg)',300);
+$('#tW').textContent=TW+'°';$('#tA').textContent=TA+'°';
+let v,vp;if(H<1.2){v='Parfait pour débuter';vp='Petites vagues, idéal pour les cours débutants et le Kids Club.'}else if(H<2){v=W<18?'Belle session':'Ça bouge';vp=W<18?'Vagues propres, tous niveaux. Les débutants restent dans les mousses.':'Vent un peu fort : cours maintenus près du bord.'}else{v='Réservé aux confirmés';vp='Grosse houle : seuls les cours confirmés ont lieu, les débutants sont décalés.'}
+$('#verd').textContent=v;$('#verdP').textContent=vp;
+// tide curve (12h25 cycle)
+const lowH=(6+rnd(8)*6),highH=lowH+6.2;const hm=h=>pad(Math.floor(h)%24)+':'+pad(Math.round((h%1)*60)%60);
+$('#tLow').textContent='BM '+hm(lowH);$('#tHigh').textContent='PM '+hm(highH);
+let d='';for(let x=0;x<=300;x+=6){const t=x/300*24;const y=45-36*Math.cos((t-highH)/12.4*2*Math.PI);d+=(x?'L':'M')+x+' '+y.toFixed(1)}
+$('#tideP').setAttribute('d',d);
+const nh=now.getHours()+now.getMinutes()/60;const ny=45-36*Math.cos((nh-highH)/12.4*2*Math.PI);$('#tideDot').setAttribute('cx',nh/24*300);$('#tideDot').setAttribute('cy',ny);
+$('#tideState').textContent=Math.sin((nh-highH)/12.4*2*Math.PI)<0?'Montante':'Descendante';
+// next lessons
+const L=[['10:00','Débutants',2],['14:00','Kids Club',0],['14:00','Intermédiaires',4],['17:00','Coaching vidéo',1]];
+$('#nextL').innerHTML=L.map(l=>`<li><b>${l[0]}</b><span style="flex:1">${l[1]}</span><span class="left ${l[2]?'':'full'}">${l[2]?l[2]+' place'+(l[2]>1?'s':''):'Complet'}</span></li>`).join('');
+// counters
+function count(){$$('.view.on [data-n]').forEach(el=>{if(el.dataset.done)return;el.dataset.done=1;const n=+el.dataset.n,t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/1400);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));p<1&&requestAnimationFrame(f)};requestAnimationFrame(f)})}
+
+// booking
+const LV={debutant:['Débutant','Première vague',45],inter:['Intermédiaire','Sortir au line-up',50],confirme:['Confirmé','Coaching vidéo',70],kids:['Kids Club','Kids Club',35]};
+const FO={1:['1 cours',1],3:['3 cours',.9],5:['Stage 5 jours',.8]};
+const B={l:'debutant',f:'1',d:null,s:'14:00',n:1};
+const jours=['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'],mois=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+let dh='';for(let i=0;i<14;i++){const x=new Date();x.setDate(x.getDate()+i+1);const full=rnd(20+i)<.07;dh+=`<button type="button" class="day" data-d="${jours[x.getDay()]} ${x.getDate()} ${mois[x.getMonth()]}" ${full?'disabled':''}><small>${jours[x.getDay()]}</small><b>${x.getDate()}</b><i>${full?'complet':mois[x.getMonth()]}</i></button>`}
+$('#days').innerHTML=dh;
+function opt(sel,k){$$(sel+' .opt').forEach(b=>b.addEventListener('click',()=>{$$(sel+' .opt').forEach(x=>x.classList.toggle('on',x===b));B[k]=b.dataset.v;tk()}))}
+opt('#oL','l');opt('#oF','f');opt('#oS','s');
+$$('#days .day:not([disabled])').forEach(b=>b.addEventListener('click',()=>{$$('#days .day').forEach(x=>x.classList.toggle('on',x===b));B.d=b.dataset.d;tk()}));
+$('#qm').onclick=()=>{B.n=Math.max(1,B.n-1);tk()};$('#qp').onclick=()=>{B.n=Math.min(6,B.n+1);tk()};
+function tk(){const l=LV[B.l],f=FO[B.f];const p=Math.round(l[2]*+B.f*f[1]*B.n);$('#tkT').textContent=+B.f===5?'Stage '+l[0].toLowerCase():l[1];$('#tkL').textContent=l[0];$('#tkF').textContent=f[0];$('#tkD').textContent=B.d||'à choisir';$('#tkS').textContent=B.s;$('#tkN').textContent=B.n;$('#qn').textContent=B.n;$('#tkP').textContent=p+' €';$('#tkOk').classList.remove('on')}
+$$('[data-pick]').forEach(a=>a.addEventListener('click',()=>{const v=a.dataset.pick;B.l=v;$$('#oL .opt').forEach(x=>x.classList.toggle('on',x.dataset.v===v));tk()}));
+$('#tkGo').addEventListener('click',()=>{if(!B.d){$('#days').scrollIntoView({behavior:'smooth',block:'center'});$('#days').animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:300});return}if(!$('#bn').value.trim()){$('#bn').focus();return}$('#tkOk').classList.add('on')});
+tk();
+
+$$('img').forEach(i=>i.addEventListener('error',()=>i.parentElement.classList.add('x')));
+go();
+})();
+</script>
+</body>
+</html>
